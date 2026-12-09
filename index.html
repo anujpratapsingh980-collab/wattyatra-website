@@ -1,0 +1,1419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>WATT YATRA | Electrical Design, Safety & Consulting in Satna</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A1A33'/%3E%3Cpath d='M6 10l4.5 12L16 12l5.5 10L26 10' fill='none' stroke='%23FFDF7F' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="description" content="WATT YATRA provides professional electrical design, safety audits and consulting for residential, commercial and industrial buildings, starting in Satna, Madhya Pradesh.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="WATT YATRA | Electrical Design, Safety & Consulting">
+<meta property="og:description" content="Electrical layouts, load calculations, single line diagrams, safety audits and site supervision. Beyond Wiring. Beyond Expectations.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<style>
+/* Concept: every page reads like a sheet from an engineering drawing set.
+   Quiet navy and white, one electric-blue signal colour, mono labels for drawing references. */
+:root{
+  --bg:#FFFFFF; --bg-alt:#F2F5FA; --surface:#FFFFFF;
+  --fg:#0D1A2E; --muted:#51607A; --line:#D9DFEA;
+  --accent:#1D5FE0; --accent-soft:#E7EFFD;
+  --navy:#0A1A33; --navy-2:#112848; --navy-line:#2A4572;
+  --on-navy:#EAF0FA; --on-navy-muted:#A8B7D1; --bright:#5A96FF;
+  --btn-bg:#0A1A33; --btn-fg:#FFFFFF; --header-bg:#FFFFFF;
+  --danger:#B42318; --ok:#067647;
+  --shadow:0 1px 2px rgba(10,26,51,.06),0 10px 28px rgba(10,26,51,.07);
+  --font-display:'Manrope','Noto Sans Devanagari',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-mono:'IBM Plex Mono','Noto Sans Devanagari',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#08111F; --bg-alt:#0C1829; --surface:#0F1E34;
+    --fg:#E7EDF8; --muted:#9DABC4; --line:#203353;
+    --accent:#6AA3FF; --accent-soft:#12284A;
+    --navy:#050D1B; --navy-2:#0B1A33; --navy-line:#25406B;
+    --btn-bg:#5A96FF; --btn-fg:#06122A; --header-bg:#08111F;
+    --danger:#FF8A80; --ok:#5FD3A0;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#08111F; --bg-alt:#0C1829; --surface:#0F1E34;
+  --fg:#E7EDF8; --muted:#9DABC4; --line:#203353;
+  --accent:#6AA3FF; --accent-soft:#12284A;
+  --navy:#050D1B; --navy-2:#0B1A33; --navy-line:#25406B;
+  --btn-bg:#5A96FF; --btn-fg:#06122A; --header-bg:#08111F;
+  --danger:#FF8A80; --ok:#5FD3A0;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+/* the header always sits on navy so it joins the hero and the footer */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--header-bg:var(--navy)}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.65 var(--font-display);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--header-bg)}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance;color:inherit}
+h1{font-size:clamp(2.15rem,5.2vw,3.75rem);font-weight:700}
+h2{font-size:clamp(1.65rem,3.2vw,2.45rem);font-weight:700}
+h3{font-size:1.15rem;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.on-dark :focus-visible{outline-color:var(--bright)}
+.mono{font-family:var(--font-mono)}
+.wrap{width:100%;max-width:1220px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.section{padding-block:clamp(56px,8vw,104px)}
+.alt{background:var(--bg-alt)}
+.ic{width:1.25rem;height:1.25rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ic-lg{width:1.75rem;height:1.75rem}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--btn-bg);color:var(--btn-fg);padding:.6rem 1rem;border:0;border-radius:6px;font:600 .9rem var(--font-display);cursor:pointer}
+.skip:focus{top:calc(env(safe-area-inset-top,0px) + 8px)}
+
+/* header */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--header-bg);border-bottom:1px solid var(--navy-line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.brand-logo{height:44px;width:auto;max-width:100%;display:block}
+.site-footer .brand-logo{height:52px}
+.brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-text b{font-weight:800;letter-spacing:.14em;font-size:.95rem}
+.brand-text small{font:400 .66rem var(--font-mono);color:var(--muted);letter-spacing:.04em;white-space:nowrap}
+.site-header nav{display:flex;align-items:center;gap:4px}
+.site-header nav a:not(.btn){white-space:nowrap;text-decoration:none;font-weight:600;font-size:.92rem;padding:.55rem .6rem;border-radius:6px;color:var(--on-navy-muted);transition:color .15s,background .15s}
+.site-header nav a:not(.btn):hover{color:#fff;background:var(--navy-2)}
+.site-header nav a[aria-current="page"]{color:#fff;box-shadow:inset 0 -2px 0 var(--bright);border-radius:0}
+.nav-cta{margin-left:10px;white-space:nowrap}
+.menu-btn{display:none;background:transparent;border:1px solid var(--navy-line);color:#fff;width:44px;height:44px;border-radius:6px;align-items:center;justify-content:center;cursor:pointer}
+@media (max-width:1260px){
+  .menu-btn{display:inline-flex}
+  .site-header nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;background:var(--header-bg);border-bottom:1px solid var(--navy-line);padding:12px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px));box-shadow:var(--shadow)}
+  .nav-open .site-header nav{display:flex}
+  .site-header nav a:not(.btn){padding:.85rem .5rem;font-size:1rem}
+  .site-header nav a[aria-current="page"]{box-shadow:inset 3px 0 0 var(--bright);padding-left:.9rem}
+  .nav-cta{margin:10px 0 0;justify-content:center}
+}
+@media (max-width:420px){.brand-logo{height:38px}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:46px;padding:.75rem 1.3rem;border-radius:6px;border:1px solid transparent;font:600 .95rem var(--font-display);text-decoration:none;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--btn-bg);color:var(--btn-fg)}
+.btn-ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--accent)}
+.on-dark .btn-primary{background:var(--bright);color:#06122A}
+.on-dark .btn-ghost{color:var(--on-navy);border-color:var(--navy-line)}
+.on-dark .btn-ghost:hover{border-color:var(--bright)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.link-arrow{display:inline-flex;align-items:center;gap:.45rem;font-weight:700;font-size:.95rem;color:var(--accent);text-decoration:none}
+.link-arrow:hover{text-decoration:underline;text-underline-offset:4px}
+.on-dark .link-arrow{color:var(--bright)}
+
+/* shared type pieces */
+.eyebrow{font:500 .75rem var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.on-dark .eyebrow{color:var(--bright)}
+.lead{font-size:clamp(1.05rem,1.6vw,1.22rem);line-height:1.6;color:var(--muted);max-width:60ch}
+.on-dark .lead{color:var(--on-navy-muted)}
+.sec-head{display:flex;flex-direction:column;gap:14px;max-width:760px;margin-bottom:clamp(32px,5vw,56px)}
+.band-dark{background:var(--navy);color:var(--on-navy)}
+.band-dark h1,.band-dark h2,.band-dark h3{color:#fff}
+
+/* hero */
+.hero{padding-block:clamp(48px,7vw,96px);background-image:linear-gradient(rgba(138,170,220,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(138,170,220,.09) 1px,transparent 1px);background-size:48px 48px;background-position:-1px -1px;background-color:var(--navy)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero-copy{display:flex;flex-direction:column;gap:24px;min-width:0}
+.hero-meta{font:400 .8rem var(--font-mono);color:var(--on-navy-muted);letter-spacing:.04em}
+@media (max-width:920px){.hero-grid{grid-template-columns:1fr}}
+
+/* drawing sheet */
+.sheet{--grid:var(--line);--ink:var(--fg);--faint:var(--line);--sheet-bg:var(--surface);--sig:var(--accent);--ink-muted:var(--muted);margin:0;border:1px solid var(--line);background-color:var(--sheet-bg);min-width:0;box-shadow:var(--shadow)}
+.on-dark .sheet{--grid:rgba(138,170,220,.13);--ink:var(--on-navy);--faint:var(--navy-line);--sheet-bg:var(--navy-2);--sig:var(--bright);--ink-muted:var(--on-navy-muted);border-color:var(--navy-line);box-shadow:none}
+.sheet-body{padding:14px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+.sheet-body svg{display:block;width:100%;height:auto}
+.title-block{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--faint)}
+.title-block div{padding:8px 10px;border-right:1px solid var(--faint);min-width:0}
+.title-block div:last-child{border-right:0}
+.title-block span{display:block;font:400 .6rem var(--font-mono);letter-spacing:.1em;color:var(--ink-muted);text-transform:uppercase}
+.title-block b{display:block;font:500 .72rem var(--font-mono);color:var(--ink);overflow-wrap:anywhere}
+@media (max-width:520px){.title-block{grid-template-columns:repeat(2,minmax(0,1fr))}.title-block div:nth-child(2){border-right:0}.title-block div:nth-child(n+3){border-top:1px solid var(--faint)}}
+.s-line{stroke:var(--ink);stroke-width:1.4;fill:none}
+.s-bus{stroke:var(--sig);stroke-width:3.2}
+.s-box{fill:var(--sheet-bg);stroke:var(--ink);stroke-width:1.4}
+.s-txt{font:500 10px var(--font-mono);fill:var(--ink);text-anchor:middle;letter-spacing:.06em}
+.s-dot{fill:var(--sig)}
+.draw{stroke-dasharray:1;stroke-dashoffset:0;animation:draw 1.3s ease-out both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.p-wall{fill:none;stroke:var(--ink);stroke-width:1.8}
+.p-room{fill:none;stroke:var(--ink);stroke-width:.9}
+.p-mach{fill:none;stroke:var(--ink-muted);stroke-width:.9;stroke-dasharray:3 2}
+.p-light{fill:none;stroke:var(--sig);stroke-width:1.1}
+.p-sock{fill:var(--sig)}
+.p-sensor{fill:none;stroke:var(--ink);stroke-width:1}
+.p-db{fill:var(--sig);stroke:none}
+.p-txt{font:500 6.5px var(--font-mono);fill:var(--ink-muted);letter-spacing:.06em}
+.p-dbtxt{font:600 6px var(--font-mono);fill:var(--sheet-bg);text-anchor:middle}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:8px 14px 12px;font:400 .66rem var(--font-mono);color:var(--ink-muted);letter-spacing:.05em}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+
+/* grids and cards */
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.grid-4{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:26px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card p{color:var(--muted);font-size:.96rem}
+.service-card{text-decoration:none;transition:border-color .15s,transform .15s}
+.service-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card-top{display:flex;align-items:center;justify-content:space-between;color:var(--accent)}
+.code{font:500 .72rem var(--font-mono);letter-spacing:.12em;color:var(--muted);border:1px solid var(--line);padding:3px 8px;border-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 .68rem var(--font-mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
+.card .link-arrow{margin-top:auto}
+.check-list{display:grid;gap:12px}
+.check-list li{display:flex;gap:12px;align-items:flex-start}
+.check-list .ic{color:var(--accent);margin-top:.2rem}
+.on-dark .check-list .ic{color:var(--bright)}
+.check-list.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 28px}
+.x-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px}
+.x-list li{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--line);align-items:flex-start}
+.x-list .ic{color:var(--danger);margin-top:.25rem}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.stack{display:flex;flex-direction:column;gap:18px}
+.quote{font-size:clamp(1.4rem,3vw,2.2rem);font-weight:700;letter-spacing:-.02em;line-height:1.25;max-width:26ch;text-wrap:balance}
+.steps{display:grid;gap:0;counter-reset:s}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step-n{font:500 .85rem var(--font-mono);color:var(--accent);padding-top:.2rem}
+.on-dark .step,.on-dark .step:last-child{border-color:var(--navy-line)}
+.on-dark .step-n{color:var(--bright)}
+.step p{color:var(--muted);margin-top:6px;max-width:62ch}
+.on-dark .step p{color:var(--on-navy-muted)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:0;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.flow-step{padding:22px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:8px;min-width:0}
+.flow-step:last-child{border-right:0}
+.flow-step p{color:var(--muted);font-size:.92rem}
+@media (max-width:820px){.flow-step{border-right:0;border-bottom:1px solid var(--line)}.flow-step:last-child{border-bottom:0}}
+.audience{display:flex;gap:14px;align-items:flex-start;padding:20px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.audience .ic{color:var(--accent);margin-top:.15rem}
+.audience p{color:var(--muted);font-size:.92rem}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:14px 18px;font-size:.92rem;border-radius:0 6px 6px 0;max-width:78ch}
+.ph{border-bottom:1px dashed var(--muted);color:var(--muted);font-family:var(--font-mono);font-size:.88em}
+
+
+/* poster illustrations */
+.poster-grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.poster{--p-bg:#FFDF7F;--p-ink:#0A1A33;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;text-decoration:none;color:var(--p-ink);background:var(--p-bg);min-width:0;transition:transform .2s,box-shadow .2s}
+a.poster:hover{transform:translateY(-5px);box-shadow:0 14px 32px rgba(10,26,51,.18)}
+.poster>svg{display:block;width:100%;height:auto}
+.poster-text{padding:4px 24px 26px;display:flex;flex-direction:column;gap:8px}
+.poster-kicker{font:500 .7rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;opacity:.82}
+.poster h3{font-size:clamp(1.3rem,2.2vw,1.55rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;color:inherit}
+.poster p{font-size:.93rem;line-height:1.5;opacity:.9;color:inherit}
+.poster-link{display:inline-flex;align-items:center;gap:.45rem;font-weight:700;font-size:.92rem;margin-top:4px}
+.pos-yellow{--p-bg:#FFDF7F;--p-ink:#0A1A33}
+.pos-cyan{--p-bg:#00B0F0;--p-ink:#04213B}
+.pos-blue{--p-bg:#2F6BFF;--p-ink:#FFFFFF}
+.pos-navy{--p-bg:#0A1A33;--p-ink:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(138,170,220,.3)}
+.pos-mint{--p-bg:#BFEFDD;--p-ink:#0A1A33}
+.pos-sky{--p-bg:#CFEFFF;--p-ink:#0A1A33}
+.svc-poster{align-self:stretch;max-width:400px;width:100%}
+.hl{color:#FFDF7F}
+.hero.on-dark .btn-primary{background:#FFDF7F;color:#0A1A33}
+.hero.on-dark .btn-primary:hover{background:#FFE9A6}
+
+
+.poster-wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;border-radius:16px;overflow:hidden;background:var(--p-bg);color:var(--p-ink)}
+.poster-wide .pw-text{padding:clamp(24px,4vw,52px);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.poster-wide h2{color:inherit}
+.poster-wide p{color:inherit;opacity:.92;max-width:44ch}
+.poster-wide .btn-primary{background:#0A1A33;color:#fff}
+.poster-wide>svg{display:block;width:100%;height:auto}
+@media (max-width:820px){.poster-wide{grid-template-columns:1fr}.poster-wide>svg{order:-1}}
+
+
+/* drawing gallery */
+.draw-grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.draw-card{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;font:inherit;color:var(--fg);min-width:0}
+.draw-card:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.draw-card img{display:block;width:100%;height:auto;background:#fff}
+.draw-cap{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;background:var(--surface);border-top:1px solid var(--line)}
+.draw-cap b{font-size:1rem;letter-spacing:-.01em}
+.draw-cap span{font-size:.88rem;color:var(--muted)}
+.draw-cap .code{align-self:flex-start}
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(5,13,27,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(56px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.lightbox[hidden]{display:none}
+.lightbox .lb-scroll{overflow:auto;max-width:100%;max-height:calc(100% - 40px);background:#fff;border-radius:6px}
+.lightbox img{display:block;max-width:none;width:min(1400px,200vw);height:auto}
+@media (min-width:900px){.lightbox img{width:min(1400px,92vw)}}
+.lightbox p{color:#EAF0FA;font-size:.9rem;text-align:center;margin:0}
+.lb-close{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));min-height:44px;padding:.6rem 1rem;border-radius:6px;border:1px solid #2A4572;background:#0A1A33;color:#fff;font:600 .9rem var(--font-display);cursor:pointer}
+
+
+/* language switch */
+.bar-tools{display:flex;align-items:center;gap:8px;flex:none}
+.lang-btn{display:inline-flex;align-items:center;border:1px solid var(--navy-line);background:transparent;color:var(--on-navy-muted);border-radius:999px;padding:3px;cursor:pointer;font:600 .8rem var(--font-display);min-height:40px}
+.lang-btn span{padding:.4rem .7rem;border-radius:999px;line-height:1.2}
+.lang-btn span[data-on]{background:#FFDF7F;color:#0A1A33}
+html[lang="hi"] body{line-height:1.8}
+html[lang="hi"] h1,html[lang="hi"] h2,html[lang="hi"] h3,html[lang="hi"] h4{line-height:1.3}
+html[lang="hi"] *{letter-spacing:normal!important}
+
+/* founder */
+.founder{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+@media (max-width:760px){.founder{grid-template-columns:1fr}.founder-photo{max-width:340px;width:calc(100% - 14px)}}
+.founder-photo{margin:0;border-radius:16px;box-shadow:14px 14px 0 #FFDF7F;min-width:0}
+.founder-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 14%;border-radius:16px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin:10px 0 0}
+.facts div{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--surface)}
+.facts dt{font:500 .72rem var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:6px 0 0;font-weight:700;font-size:1.1rem}
+
+/* load calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:900px){.calc{grid-template-columns:1fr}}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.preset{font:600 .88rem var(--font-display);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:.55rem 1rem;border-radius:999px;cursor:pointer;min-height:40px}
+.preset:hover{border-color:var(--accent)}
+.calc-rows{border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.calc-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 14px 10px 16px;border-top:1px solid var(--line)}
+.calc-row:first-child{border-top:0}
+.calc-name b{display:block;font-weight:600;font-size:.95rem}
+.calc-name span{font:400 .75rem var(--font-mono);color:var(--muted)}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.stepper button{width:44px;height:44px;border:0;background:var(--bg-alt);color:var(--fg);font:600 1.2rem var(--font-display);cursor:pointer}
+.stepper button:hover{background:var(--accent-soft)}
+.stepper output{min-width:46px;text-align:center;font:600 1rem var(--font-mono)}
+.calc-result{background:var(--navy);color:var(--on-navy);border-radius:12px;padding:26px;display:flex;flex-direction:column;gap:16px;position:sticky;top:96px;min-width:0}
+@media (max-width:900px){.calc-result{position:static}}
+.calc-result .eyebrow{color:var(--bright)}
+.res{display:flex;flex-direction:column;gap:2px;padding-bottom:14px;border-bottom:1px solid var(--navy-line)}
+.res span{font-size:.85rem;color:var(--on-navy-muted)}
+.res b{font:700 1.7rem var(--font-display);color:#fff;font-variant-numeric:tabular-nums}
+.res.main b{font-size:2.3rem;color:#FFDF7F}
+.df{display:flex;flex-direction:column;gap:8px}
+.df label{display:flex;justify-content:space-between;gap:12px;color:var(--on-navy);font-size:.9rem}
+.df input{width:100%;accent-color:#FFDF7F}
+.df small,.calc-result small{color:var(--on-navy-muted);font-size:.8rem;line-height:1.5}
+.dedic ul{display:grid;gap:6px;margin-top:8px;font-size:.92rem}
+.dedic li b{color:#FFDF7F}
+.calc-result .btn-primary{background:#FFDF7F;color:#0A1A33}
+
+/* page head */
+.page-head{background:var(--bg-alt);border-bottom:1px solid var(--line);padding-block:clamp(44px,6vw,80px)}
+.page-head .wrap{display:flex;flex-direction:column;gap:18px}
+.crumb{font:400 .75rem var(--font-mono);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+
+/* service sections */
+.svc-nav{display:flex;flex-wrap:wrap;gap:8px}
+.svc-nav a{text-decoration:none;font-weight:600;font-size:.88rem;border:1px solid var(--line);padding:.5rem .9rem;border-radius:999px;background:var(--surface)}
+.svc-nav a:hover{border-color:var(--accent);color:var(--accent)}
+.svc{scroll-margin-top:84px}
+.svc-head{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.svc-head p{color:var(--muted)}
+
+/* portfolio */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filter{font:600 .88rem var(--font-display);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:.55rem 1rem;border-radius:999px;cursor:pointer;min-height:40px}
+.filter[aria-pressed="true"]{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.proj{display:flex;flex-direction:column;min-width:0}
+.proj .sheet{box-shadow:none}
+.proj-body{padding:18px 4px 0;display:flex;flex-direction:column;gap:8px}
+.badge{align-self:flex-start;font:500 .66rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;border:1px dashed var(--muted);color:var(--muted);padding:3px 8px;border-radius:4px}
+.proj-body p{color:var(--muted);font-size:.92rem}
+
+/* knowledge + faq */
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;font-weight:700;font-size:1.05rem;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary .ic{transition:transform .2s;color:var(--accent)}
+details[open]>summary .ic{transform:rotate(45deg)}
+.details-body{padding:0 0 26px;display:flex;flex-direction:column;gap:14px;max-width:72ch}
+.details-body p,.details-body li{color:var(--muted)}
+.details-body ul{display:grid;gap:10px;padding-left:1.1rem;list-style:disc}
+.art-title{display:flex;flex-direction:column;gap:6px;min-width:0}
+.art-title .chip{align-self:flex-start}
+.on-dark details,.on-dark details:last-of-type{border-color:var(--navy-line)}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:start}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
+form{display:flex;flex-direction:column;gap:20px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+label,legend{font-weight:600;font-size:.9rem}
+.req{color:var(--accent)}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;font:400 1rem var(--font-display);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.75rem .85rem;min-height:46px}
+select{appearance:auto}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+[aria-invalid="true"]{border-color:var(--danger)!important}
+.err{color:var(--danger);font-size:.85rem;min-height:1.2em}
+.hint{color:var(--muted);font-size:.85rem}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:4px 16px;margin-top:8px}
+.checks label{display:flex;gap:10px;align-items:center;font-weight:500;font-size:.92rem;padding:8px 0;min-height:44px}
+.checks input{width:18px;height:18px;accent-color:var(--accent);flex:none}
+.info{display:flex;flex-direction:column;gap:22px}
+.info-item{display:flex;gap:14px;align-items:flex-start}
+.info-item .ic{color:var(--accent);margin-top:.2rem}
+.info-item b{display:block;font-size:.85rem;color:var(--muted);font-weight:600;margin-bottom:2px}
+.summary-box{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:24px;display:flex;flex-direction:column;gap:16px}
+.summary-box pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:400 .85rem/1.6 var(--font-mono);background:var(--bg-alt);padding:16px;border-radius:6px;max-height:320px;overflow:auto}
+.ok{display:flex;gap:10px;align-items:center;color:var(--ok);font-weight:700}
+
+/* cta + footer */
+.cta-band{padding-block:clamp(56px,8vw,96px)}
+.cta-inner{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
+.cta-inner h2{max-width:20ch}
+.site-footer{background:var(--navy);color:var(--on-navy-muted);padding-block:clamp(48px,6vw,72px) 32px;border-top:1px solid var(--navy-line)}
+.foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px}
+@media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.foot-grid{grid-template-columns:1fr}}
+.foot-grid h4{font:500 .72rem var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:14px}
+.foot-grid ul{display:grid;gap:8px;font-size:.92rem}
+.foot-grid a{text-decoration:none}
+.foot-grid a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.site-footer .brand-text small{color:var(--on-navy-muted)}
+.site-footer .brand{color:#fff}
+.foot-bottom{margin-top:44px;padding-top:22px;border-top:1px solid var(--navy-line);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:.82rem}
+.site-footer .ph{color:var(--on-navy-muted);border-color:var(--on-navy-muted)}
+.wa-float{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:10px;background:#128C4B;color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:.8rem 1.1rem;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.28);min-height:48px}
+.wa-float:hover{background:#0E7640}
+@media (max-width:520px){.wa-float span{display:none}.wa-float{padding:.85rem}}
+.page[hidden]{display:none}
+noscript p{padding:24px;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}}
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 10h9M12 3v18M12 15h9"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="1"/><path d="M9 4h6v3H9zM8.5 14l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-smart" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M8.5 14.5a5 5 0 017 0M10.5 17a2 2 0 013 0"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l6 4v-4l6 4V6h3v15z"/><path d="M3 21h18"/></symbol>
+  <symbol id="i-cycle" viewBox="0 0 24 24"><path d="M20 12a8 8 0 10-2.3 5.7"/><path d="M20 5v5h-5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="1"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-5 10-10 4 4L9 19z"/><path d="M13 7l4 4"/></symbol>
+  <symbol id="i-hat" viewBox="0 0 24 24"><path d="M3 17h18M5 17a7 7 0 0114 0M12 6v5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+</svg>
+
+<button class="skip" type="button" id="skip">Skip to content</button>
+
+<header class="site-header on-dark" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="WATT YATRA, home">
+      <img class="brand-logo" src="logo-transparent.png" width="421" height="104" alt="WATT YATRA">
+    </a>
+    <nav id="nav" aria-label="Primary">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#services" data-nav="services">Services</a>
+      <a href="#blueprint" data-nav="blueprint">Electrical Blueprint</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#knowledge" data-nav="knowledge">Knowledge Centre</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+      <a class="btn btn-primary nav-cta" href="#contact">Get a Consultation</a>
+    </nav>
+    <div class="bar-tools"><button class="lang-btn" id="lang" type="button" data-no-i18n aria-label="Switch to Hindi"><span data-l="en" data-on>EN</span><span data-l="hi">हिं</span></button><button class="menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><svg class="ic" id="menu-ic"><use href="#i-menu"/></svg></button></div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<noscript><p>This website needs JavaScript to show its pages. Please enable it and reload.</p></noscript>
+
+<!-- ============ HOME ============ -->
+<div class="page" data-page="home" hidden>
+  <section class="hero band-dark on-dark">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Electrical design · Safety · Consulting</p>
+        <h1>Your Building Deserves Better <span class="hl">Electrical Planning.</span></h1>
+        <p class="lead">Professional Electrical Design, Safety &amp; Consulting for Residential, Commercial and Industrial Spaces.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#contact">Get a Consultation <svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="#services">Explore Our Services</a>
+        </div>
+        <p class="hero-meta">Satna, Madhya Pradesh &nbsp;·&nbsp; Beyond Wiring. Beyond Expectations.</p>
+      </div>
+      <figure class="sheet">
+        <div class="sheet-body">
+          <svg viewBox="0 0 480 400" role="img" aria-label="Illustrative single line diagram showing incoming supply, meter, main switch, RCCB, busbar and four outgoing circuits">
+            <text class="s-txt" x="240" y="22">INCOMING SUPPLY</text>
+            <line class="s-line draw" pathLength="1" x1="240" y1="30" x2="240" y2="78"/>
+            <rect class="s-box" x="200" y="78" width="80" height="34"/><text class="s-txt" x="240" y="99">METER</text>
+            <line class="s-line draw" pathLength="1" style="animation-delay:.15s" x1="240" y1="112" x2="240" y2="140"/>
+            <rect class="s-box" x="190" y="140" width="100" height="34"/><text class="s-txt" x="240" y="161">MAIN SWITCH</text>
+            <line class="s-line draw" pathLength="1" style="animation-delay:.3s" x1="240" y1="174" x2="240" y2="202"/>
+            <rect class="s-box" x="200" y="202" width="80" height="34"/><text class="s-txt" x="240" y="223">RCCB</text>
+            <line class="s-line draw" pathLength="1" style="animation-delay:.45s" x1="240" y1="236" x2="240" y2="268"/>
+            <line class="s-line s-bus draw" pathLength="1" style="animation-delay:.6s" x1="80" y1="268" x2="400" y2="268"/>
+            <g id="drops"></g>
+          </svg>
+        </div>
+        <figcaption class="title-block">
+          <div><span>Sheet</span><b>E-00</b></div>
+          <div><span>Title</span><b>SLD</b></div>
+          <div><span>Scale</span><b>NTS</b></div>
+          <div><span>Status</span><b>Illustrative</b></div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="eyebrow">Who we are</p>
+        <h2>A consultancy for the part of the building you cannot see.</h2>
+      </div>
+      <div class="stack">
+        <p class="lead">WATT YATRA is an electrical engineering and consulting company starting its work in Satna, Madhya Pradesh. We work alongside architects, civil engineers, builders and homeowners so that the electrical system is planned, documented and checked before it is built, not improvised after the walls are finished.</p>
+        <p class="quote" style="margin-top:12px">Electrical Planning Is Not Just About Wires. It&rsquo;s About Safety, Efficiency and the Future.</p>
+        <a class="link-arrow" href="#about">About WATT YATRA <svg class="ic"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">The gap we close</p>
+        <h2>Electrical planning is often left until the walls are up.</h2>
+        <p class="lead">Architecture and civil work get detailed attention. Electrical work is frequently decided on site. These are the gaps we are set up to close.</p>
+      </div>
+      <ul class="x-list" id="problems"></ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Our services</p>
+        <h2>Design, safety, supervision and maintenance under one roof.</h2>
+        <p class="lead">Each service is scoped separately, so you can engage us for design alone, or carry the project through to installation.</p>
+      </div>
+      <div class="poster-grid" id="home-services"></div>
+    </div>
+  </section>
+
+  <section class="section band-dark on-dark">
+    <div class="wrap split" style="align-items:center">
+      <div class="stack">
+        <p class="eyebrow">Flagship service</p>
+        <h2>Complete Home Electrical Blueprint</h2>
+        <p class="lead">Before electrical installation begins, we help you plan the complete electrical system professionally, so your electrician and builder work from drawings instead of guesswork.</p>
+        <ul class="check-list cols" id="home-bp"></ul>
+        <div class="cta-row" style="margin-top:8px">
+          <a class="btn btn-primary" href="#blueprint">See how it works <svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="#contact-blueprint">Enquire about the Blueprint</a>
+        </div>
+      </div>
+      <figure class="sheet" id="home-plan"></figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Why WATT YATRA</p>
+        <h2>Planned first. Built on drawings. Checked on site.</h2>
+      </div>
+      <div class="grid" id="why"></div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How we work</p>
+        <h2>A clear process from first call to final documents.</h2>
+      </div>
+      <div class="flow" id="process"></div>
+    </div>
+  </section>
+
+  <section class="section"><div class="wrap" id="calc-teaser"></div></section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Who we work with</p>
+        <h2>Residential, commercial and industrial projects.</h2>
+        <p class="lead">Homeowners and professionals who care about safety, quality and long-term reliability.</p>
+      </div>
+      <div class="grid grid-4" id="audiences"></div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap split">
+      <div class="stack"><p class="eyebrow">Common questions</p><h2>Before you get in touch.</h2></div>
+      <div id="faq-home"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<div class="page" data-page="about" hidden>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumb">WATT YATRA / About</p>
+      <h1>Electrical engineering, planned properly.</h1>
+      <p class="lead">We are not a wiring contractor that also draws plans. We are an electrical design, safety and consulting company that works alongside the people who design and build.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="stack"><p class="eyebrow">Company</p><h2>Who we are</h2></div>
+      <div class="stack">
+        <p class="lead">WATT YATRA provides professional electrical design, engineering, safety and consulting services. We are starting in Satna, Madhya Pradesh, and work with homeowners, architects, civil engineers, builders, interior designers and commercial and industrial clients.</p>
+        <p style="color:var(--muted)">Our approach is simple: decide the electrical system on paper, record it in drawings and schedules, then check that what gets built matches what was planned.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap grid">
+      <div class="card"><p class="eyebrow">Our vision</p><h3>Electrical planning as a standard part of construction.</h3><p>To make professional electrical planning an essential part of every residential, commercial and industrial construction project.</p></div>
+      <div class="card"><p class="eyebrow">Our mission</p><h3>Safe, efficient and future-ready infrastructure.</h3><p>To provide safe, efficient, technically sound, modern and future-ready electrical infrastructure through professional planning, design, consultancy, supervision and execution.</p></div>
+    </div>
+  </section>
+
+  <section class="section band-dark on-dark">
+    <div class="wrap stack">
+      <p class="eyebrow">Our philosophy</p>
+      <p class="quote">Electrical Planning Is Not Just About Wires. It&rsquo;s About Safety, Efficiency and the Future.</p>
+      <p class="lead">Beyond Wiring. Beyond Expectations.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Why it matters</p>
+        <h2>Why professional electrical planning matters.</h2>
+        <p class="lead">Electrical systems stay inside walls for decades. Mistakes are cheap to fix on a drawing and expensive to fix in a finished building.</p>
+      </div>
+      <div class="grid grid-4">
+        <div class="card"><svg class="ic ic-lg" style="color:var(--accent)"><use href="#i-shield"/></svg><h3>Safety</h3><p>Correct protection, cable sizing and earthing reduce the risk of shock and fire.</p></div>
+        <div class="card"><svg class="ic ic-lg" style="color:var(--accent)"><use href="#i-bolt"/></svg><h3>Efficiency</h3><p>Right-sized circuits and well-planned lighting avoid waste and nuisance tripping.</p></div>
+        <div class="card"><svg class="ic ic-lg" style="color:var(--accent)"><use href="#i-doc"/></svg><h3>Fewer changes later</h3><p>Decisions made on paper avoid breaking walls and rework after finishes are done.</p></div>
+        <div class="card"><svg class="ic ic-lg" style="color:var(--accent)"><use href="#i-plus"/></svg><h3>Room to grow</h3><p>Spare capacity and conduit provisions make later additions simpler.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Our commitments</p><h2>Safety, quality and modern technology.</h2></div>
+      <div class="grid">
+        <div class="card"><h3>Safety first</h3><p>Protection, earthing and testing are treated as design requirements, not optional extras.</p></div>
+        <div class="card"><h3>Quality you can verify</h3><p>Drawings, schedules and material specifications give you something concrete to check the work against.</p></div>
+        <div class="card"><h3>Modern, practical technology</h3><p>Energy-efficient lighting, smart controls and future-ready provisions, recommended where they genuinely suit the project.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap founder">
+      <figure class="founder-photo"><img src="founder.webp" width="720" height="1024" alt="Portrait of Anuj Singh Dikhit, founder of WATT YATRA" loading="lazy"></figure>
+      <div class="stack">
+        <p class="eyebrow">The founder</p>
+        <h2>Anuj Singh Dikhit</h2>
+        <p class="lead">Founder, WATT YATRA</p>
+        <dl class="facts">
+          <div><dt>Education</dt><dd>B.Tech in Electrical Engineering</dd></div>
+          <div><dt>Experience</dt><dd>4+ years</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Our work on paper</p>
+        <h2>Drawings that go to site.</h2>
+        <p class="lead">Every project is documented with layouts and circuit diagrams that a contractor can follow.</p>
+      </div>
+      <div class="draw-grid" id="about-drawings"></div>
+      <p style="margin-top:24px"><a class="link-arrow" href="#projects">See all drawings <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+  </section>
+  <div id="cta-about"></div>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<div class="page" data-page="services" hidden>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumb">WATT YATRA / Services</p>
+      <h1>Services</h1>
+      <p class="lead">Six service areas, from design and safety audits to supervision, smart systems and maintenance. Jump to the one you need.</p>
+      <nav class="svc-nav" id="svc-nav" aria-label="Service categories"></nav>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How we can be involved</p>
+        <h2>Design, supervision and installation are different services.</h2>
+        <p class="lead">We keep them separate so you always know who is responsible for what.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><span class="chip" style="align-self:flex-start">Design</span><h3>Design consultancy</h3><p>Drawings, calculations and schedules prepared before work starts. You can take the design to any contractor.</p></div>
+        <div class="card"><span class="chip" style="align-self:flex-start">Supervision</span><h3>Site supervision</h3><p>We check work and materials on site against the design and report what we find. The installing contractor remains responsible for the installation.</p></div>
+        <div class="card"><span class="chip" style="align-self:flex-start">Installation</span><h3>Installation</h3><p>Where agreed, our team carries out the electrical work. This is a separate scope from design and is confirmed in advance.</p></div>
+      </div>
+      <p class="note" style="margin-top:28px">Approvals, licences and contractor requirements vary by project and location. We confirm what applies to your project during the consultation.</p>
+    </div>
+  </section>
+  <div id="svc-list"></div>
+  <section class="section">
+    <div class="wrap split">
+      <div class="stack"><p class="eyebrow">Service questions</p><h2>Frequently asked.</h2></div>
+      <div id="faq-services"></div>
+    </div>
+  </section>
+  <div id="cta-services"></div>
+</div>
+
+<!-- ============ BLUEPRINT ============ -->
+<div class="page" data-page="blueprint" hidden>
+  <section class="hero band-dark on-dark">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Flagship service</p>
+        <h1>Complete Home Electrical Blueprint</h1>
+        <p class="lead">Plan your entire electrical system professionally before a single wire is installed. One set of drawings and schedules for your builder, electrician and interior designer.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#contact-blueprint">Enquire about the Blueprint <svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="#services-design">See design services</a>
+        </div>
+      </div>
+      <figure class="sheet" id="bp-plan"></figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="stack"><p class="eyebrow">What it is</p><h2>The electrical drawings your house is usually missing.</h2></div>
+      <div class="stack">
+        <p class="lead">The Blueprint is a complete electrical design package for a home. It is prepared from your architectural drawings and your requirements, before installation begins.</p>
+        <p style="color:var(--muted)">It answers questions that otherwise get settled on site: how many circuits, what protection, which cable, where the board goes, which loads need their own line and what to provide for the future.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section"><div class="wrap" id="bp-poster"></div></section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">What the package may include</p><h2>Twelve documents, one reference set.</h2><p class="lead">The exact contents are agreed for each project.</p></div>
+      <div class="grid grid-4" id="deliverables"></div>
+      <p class="note" style="margin-top:28px">Final as-built electrical drawings are included only where they are part of the agreed scope.</p>
+    </div>
+  </section>
+
+  <section class="section band-dark on-dark">
+    <div class="wrap split">
+      <div class="stack"><p class="eyebrow">The process</p><h2>Seven steps from first call to final documents.</h2><p class="lead">The order matters: each step builds on the one before it.</p></div>
+      <div class="steps" id="bp-steps"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="eyebrow">Getting started</p>
+        <h2>What we will ask you for.</h2>
+        <p style="color:var(--muted)">Share what you have. If something is not ready yet, we will tell you what is still needed.</p>
+      </div>
+      <ul class="check-list" id="bp-need"></ul>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Who it is for</p><h2>Useful to everyone on the project.</h2></div>
+      <div class="grid">
+        <div class="audience"><svg class="ic ic-lg"><use href="#i-home"/></svg><div><h3>Homeowners</h3><p>Know your system before it is built, and keep the documents for future repairs.</p></div></div>
+        <div class="audience"><svg class="ic ic-lg"><use href="#i-pencil"/></svg><div><h3>Architects &amp; designers</h3><p>Electrical input that fits your drawings and interior plans.</p></div></div>
+        <div class="audience"><svg class="ic ic-lg"><use href="#i-hat"/></svg><div><h3>Builders &amp; contractors</h3><p>A clear basis for pricing and executing the electrical work.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="stack"><p class="eyebrow">Blueprint questions</p><h2>Frequently asked.</h2></div>
+      <div id="faq-blueprint"></div>
+    </div>
+  </section>
+  <div id="cta-blueprint"></div>
+</div>
+
+<!-- ============ PROJECTS ============ -->
+<div class="page" data-page="projects" hidden>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumb">WATT YATRA / Projects</p>
+      <h1>Projects</h1>
+      <p class="lead">Our portfolio will be published here as projects are completed. The layouts below are illustrative samples that show the kind of drawings we prepare.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-bottom:0"><div class="wrap" id="proj-poster"></div></section>
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Drawings we prepare</p>
+        <h2>Point wiring and power wiring drawings.</h2>
+        <p class="lead">Examples of the electrical drawings WATT YATRA produces. Tap a drawing to view it larger.</p>
+      </div>
+      <div class="draw-grid" id="proj-drawings"></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+      <div class="grid" id="proj-grid"></div>
+      <p class="note" style="margin-top:32px">These are sample layout placeholders, not completed projects. Real project details, photographs and drawings will be added with the client&rsquo;s permission.</p>
+    </div>
+  </section>
+  <div id="cta-projects"></div>
+</div>
+
+<!-- ============ KNOWLEDGE ============ -->
+<div class="page" data-page="knowledge" hidden>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumb">WATT YATRA / Knowledge Centre</p>
+      <h1>Knowledge Centre</h1>
+      <p class="lead">Plain-language guides on electrical planning, protection and safety for homeowners, builders and designers.</p>
+    </div>
+  </section>
+  <section class="section alt" id="load-calc" style="scroll-margin-top:80px"><div class="wrap" id="calc-root"></div></section>
+  <section class="section">
+    <div class="wrap" style="max-width:900px">
+      <div id="articles"></div>
+      <p class="note" style="margin-top:32px">These articles are general information. Ratings, factors and requirements depend on the building and the applicable standards, and are confirmed in a project-specific design.</p>
+    </div>
+  </section>
+  <div id="cta-knowledge"></div>
+</div>
+
+<!-- ============ CONTACT ============ -->
+<div class="page" data-page="contact" hidden>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumb">WATT YATRA / Contact</p>
+      <h1>Talk to us before the wiring starts.</h1>
+      <p class="lead">Tell us about your project. The earlier we are involved, the more we can plan for.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap contact-grid">
+      <div>
+        <form id="enquiry" novalidate aria-label="Project enquiry">
+          <div class="row2">
+            <div class="field"><label for="f-name">Name <span class="req">*</span></label><input type="text" id="f-name" name="name" autocomplete="name" aria-describedby="err-name"><p class="err" id="err-name" role="alert"></p></div>
+            <div class="field"><label for="f-phone">Phone number <span class="req">*</span></label><input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number" aria-describedby="err-phone"><p class="err" id="err-phone" role="alert"></p></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="f-email">Email</label><input type="email" id="f-email" name="email" autocomplete="email" aria-describedby="err-email"><p class="err" id="err-email" role="alert"></p></div>
+            <div class="field"><label for="f-location">Project location <span class="req">*</span></label><input type="text" id="f-location" name="location" placeholder="Area and city" aria-describedby="err-location"><p class="err" id="err-location" role="alert"></p></div>
+          </div>
+          <div class="field"><label for="f-type">Project type <span class="req">*</span></label>
+            <select id="f-type" name="type" aria-describedby="err-type">
+              <option value="">Select a project type</option>
+              <option>New house construction</option><option>Home renovation</option><option>Commercial building</option><option>Hotel, hospital, school or office</option><option>Industrial facility</option><option>Smart home upgrade</option><option>Existing building: safety check</option><option>Maintenance or AMC</option><option>Other</option>
+            </select><p class="err" id="err-type" role="alert"></p></div>
+          <fieldset><legend>Services you are interested in</legend><p class="hint">Optional. Select all that apply.</p><div class="checks" id="interests"></div></fieldset>
+          <div class="field"><label for="f-message">Message <span class="req">*</span></label><textarea id="f-message" name="message" placeholder="Tell us about the building, its size, the stage of construction and anything you are worried about." aria-describedby="err-message"></textarea><p class="err" id="err-message" role="alert"></p></div>
+          <div class="cta-row"><button class="btn btn-primary" type="submit">Review my enquiry <svg class="ic"><use href="#i-arrow"/></svg></button></div>
+        </form>
+        <div class="summary-box" id="summary" hidden aria-live="polite">
+          <p class="ok"><svg class="ic"><use href="#i-check"/></svg> Your enquiry is ready</p>
+          <p style="color:var(--muted);font-size:.93rem" id="summary-note"></p>
+          <pre id="summary-text"></pre>
+          <div class="cta-row">
+            <button class="btn btn-primary" type="button" id="copy-btn">Copy enquiry</button>
+            <a class="btn btn-ghost" id="wa-send" href="#contact" target="_blank" rel="noopener" hidden>Send on WhatsApp</a>
+            <button class="btn btn-ghost" type="button" id="edit-btn">Edit enquiry</button>
+          </div>
+        </div>
+      </div>
+      <aside class="info" aria-label="Contact details">
+        <div class="info-item"><svg class="ic ic-lg"><use href="#i-phone"/></svg><div><b>Phone</b><a href="tel:+919589887814" style="font-weight:600;text-decoration:none">+91 95898 87814</a></div></div>
+        <div class="info-item"><svg class="ic ic-lg"><use href="#i-mail"/></svg><div><b>Email</b><a href="mailto:wattyatra@gmail.com" style="font-weight:600;text-decoration:none;overflow-wrap:anywhere">wattyatra@gmail.com</a></div></div>
+        <div class="info-item"><svg class="ic ic-lg"><use href="#i-chat"/></svg><div><b>WhatsApp</b><span id="wa-ph">+91 95898 87814</span><br><a class="link-arrow" id="wa-card" href="#contact" style="margin-top:8px">Start a WhatsApp enquiry <svg class="ic"><use href="#i-arrow"/></svg></a></div></div>
+        <div class="info-item"><svg class="ic ic-lg"><use href="#i-pin"/></svg><div><b>Business address</b>Near Govt. School, Badkher<br>Satna, Madhya Pradesh, India<br><a class="link-arrow" style="margin-top:8px" href="https://www.google.com/maps/search/?api=1&amp;query=Badkher+Satna+Madhya+Pradesh" target="_blank" rel="noopener">View on the map <svg class="ic"><use href="#i-arrow"/></svg></a></div></div>
+        <div class="info-item"><svg class="ic ic-lg"><use href="#i-clip"/></svg><div><b>Business hours</b>Monday to Saturday<br>10:00 AM to 7:00 PM</div></div>
+        <p class="note">We are starting in Satna. If your project is elsewhere, send an enquiry and we will tell you what is possible.</p>
+      </aside>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap split">
+      <div class="stack"><p class="eyebrow">Common questions</p><h2>Before you send an enquiry.</h2></div>
+      <div id="faq-contact"></div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="stack">
+        <a class="brand" href="#home" aria-label="WATT YATRA, home"><img class="brand-logo" src="logo-transparent.png" width="421" height="104" alt="WATT YATRA"></a>
+        <p style="font-size:.92rem;max-width:34ch">Professional electrical design, safety and consulting. Beyond Wiring. Beyond Expectations.</p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#blueprint">Electrical Blueprint</a></li><li><a href="#projects">Projects</a></li><li><a href="#knowledge">Knowledge Centre</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Services</h4><ul id="foot-services"></ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><a href="tel:+919589887814">+91 95898 87814</a></li><li><a href="mailto:wattyatra@gmail.com" style="overflow-wrap:anywhere">wattyatra@gmail.com</a></li><li>Near Govt. School, Badkher</li><li>Satna, Madhya Pradesh, India</li><li>Mon to Sat, 10:00 AM to 7:00 PM</li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>&copy; 2026 WATT YATRA. All rights reserved.</span></div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Drawing viewer" hidden>
+  <button class="lb-close" id="lb-close" type="button">Close</button>
+  <div class="lb-scroll"><img id="lb-img" alt=""></div>
+  <p id="lb-cap"></p>
+</div>
+
+<a class="wa-float" id="wa-float" href="#contact" aria-label="WhatsApp enquiry"><svg class="ic ic-lg"><use href="#i-chat"/></svg><span>WhatsApp enquiry</span></a>
+
+<script>
+(function(){
+'use strict';
+/* Set the company WhatsApp number here once known, digits only with country code, e.g. 919XXXXXXXXX */
+var WHATSAPP_NUMBER = '919589887814';
+
+function ic(n,c){return '<svg class="ic'+(c?' '+c:'')+'" aria-hidden="true"><use href="#i-'+n+'"/></svg>';}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+
+/* ---------- content ---------- */
+var SERVICES=[
+ {id:'design',code:'A',icon:'layout',title:'Electrical Design & Planning',types:['Design'],
+  summary:'The full electrical design for a building, prepared before installation starts.',
+  items:['Residential electrical layout','Commercial electrical layout','Industrial electrical planning','Lighting layout','Power layout','Load calculation','Single Line Diagram (SLD)','Distribution Board (DB) schedule','Cable sizing and circuit planning','Earthing and protection planning','Electrical BOQ and material specifications']},
+ {id:'safety',code:'B',icon:'shield',title:'Electrical Safety & Audit',types:['Audit'],
+  summary:'An independent look at an existing installation, with clear recommendations.',
+  items:['Electrical safety inspections','Earthing assessment','MCB / RCCB / RCBO protection assessment','Distribution board inspection','Wiring and cable assessment','Electrical load assessment','Safety improvement recommendations']},
+ {id:'execution',code:'C',icon:'clip',title:'Electrical Execution & Supervision',types:['Supervision','Installation'],
+  summary:'Installation and site supervision, kept clearly separate from design.',
+  items:['Residential electrical installation','Commercial electrical installation','Industrial electrical work','Site supervision','Quality inspection','Material quality verification','Testing and commissioning coordination']},
+ {id:'smart',code:'D',icon:'smart',title:'Smart Home & Modern Electrical Solutions',types:['Design','Installation'],
+  summary:'Modern controls and efficient lighting, planned into the wiring from the start.',
+  items:['Smart lighting','Smart switches','Home automation','Motion sensors','Energy-efficient lighting','Modern electrical systems','Future-ready electrical infrastructure']},
+ {id:'consulting',code:'E',icon:'factory',title:'Commercial & Industrial Electrical Consulting',types:['Design','Supervision'],
+  summary:'Consultancy for offices, institutions and industrial facilities.',
+  items:['Electrical infrastructure planning','Load distribution','Power distribution systems','Electrical drawings','Industrial electrical consultancy','Project supervision']},
+ {id:'amc',code:'F',icon:'cycle',title:'Maintenance & AMC',types:['Maintenance'],
+  summary:'Regular checks and upkeep that keep an installation safe and reliable.',
+  items:['Periodic electrical inspections','Preventive maintenance','Electrical troubleshooting','Distribution board maintenance','Annual Maintenance Contracts']}
+];
+var PROBLEMS=['No professional electrical layout before construction.','Incorrect load calculations.','Improper cable sizing.','Poor MCB, RCCB and RCBO selection.','Improper earthing and electrical protection.','No dedicated circuits for heavy appliances.','Poor lighting and switchboard planning.','No provision for future expansion.','Lack of electrical drawings and documentation.'];
+var BP_QUICK=['Electrical and lighting layout','Power layout and load calculation','Circuit schedule and Single Line Diagram','DB schedule and cable schedule','Earthing plan','BOQ and material specifications'];
+var WHY=[
+ ['layout','Planned before it is built','Layouts, load calculations and circuit schedules are prepared before installation starts.'],
+ ['doc','Documentation you can hand over','Drawings, schedules and a BOQ give your builder or electrician a clear basis for pricing and work.'],
+ ['shield','Protection designed in','Protective device selection and earthing are part of the design, not an afterthought.'],
+ ['plus','Ready for what comes next','Spare capacity and conduit provisions for future loads and smart controls.'],
+ ['building','Works with your project team','We coordinate with architects, civil engineers, builders and interior designers.'],
+ ['clip','Clear scope','Design, supervision and installation are separate services, agreed at the start.']
+];
+var PROCESS=[
+ ['Consult','We understand the project, the building and what you expect from the electrical system.'],
+ ['Review','We study your drawings and assess the site or existing installation.'],
+ ['Design','We prepare layouts, calculations, schedules and specifications.'],
+ ['Approve','You review the design with us and your project team. Changes are made before work begins.'],
+ ['Supervise & hand over','Where engaged, we check the work on site and issue the final documents.']
+];
+var AUDIENCES=[
+ ['home','Homeowners','Building a new house'],
+ ['pencil','Renovation clients','Updating existing wiring and loads'],
+ ['ruler','Architects & firms','Electrical input for architectural drawings'],
+ ['hat','Civil engineers & builders','Design and supervision support'],
+ ['layout','Interior designers','Points and lighting planned with the interiors'],
+ ['building','Commercial property owners','Offices, shops and mixed-use buildings'],
+ ['shield','Hotels, hospitals, schools & offices','Institutional and hospitality buildings'],
+ ['factory','Industrial clients','Plants, workshops and warehouses']
+];
+var DELIVERABLES=[
+ ['Electrical layout','Positions of points, boards and routes on your floor plan.'],
+ ['Lighting layout','Fixtures, switching and circuits for every room.'],
+ ['Power layout','Sockets and dedicated points for appliances.'],
+ ['Load calculation','Connected and expected demand worked out room by room.'],
+ ['Circuit schedule','Every circuit listed with its load, protection and cable.'],
+ ['Single Line Diagram','The whole system on one page, from supply to final circuit.'],
+ ['DB schedule','What goes into each distribution board, way by way.'],
+ ['Cable schedule','Cable sizes and types matched to loads and routes.'],
+ ['Earthing plan','The earthing arrangement and protection approach.'],
+ ['BOQ & material specifications','A material list your contractor can price against.'],
+ ['Electrical safety checklist','Points to verify before the system is energised.'],
+ ['Final as-built drawings','Updated drawings after installation, where included in the agreed scope.']
+];
+var BP_STEPS=[
+ ['Initial consultation','We discuss the project, the building type, timeline and what you expect from the electrical system.'],
+ ['Architectural drawing review','We study your floor plans, sections and interior layouts to understand how the building will be used.'],
+ ['Client requirement discussion','Appliances, lighting preferences, future additions, smart features and priorities are confirmed.'],
+ ['Load calculation','Connected and expected load is worked out to size the supply, boards, circuits and protection.'],
+ ['Electrical design and drawings','Layouts, Single Line Diagram, schedules, earthing plan and BOQ are prepared.'],
+ ['Client approval','You review the design with us and, where needed, your architect or builder. Changes are made before work starts.'],
+ ['Final documentation','The approved drawings and schedules are issued as the reference for installation and future maintenance.']
+];
+var BP_NEED=['Architectural floor plans (PDF, image or CAD)','Furniture and interior layout, if available','List of appliances you plan to use, including air conditioners, geysers and kitchen equipment','Your preferences for lighting, switches and smart features','Plans for future additions such as extra floors or rooms','Construction stage and expected start date for electrical work'];
+var FAQS={
+ general:[
+  ['When should I contact you?','As early as possible. The ideal time is once architectural drawings are available and before conduit work or wall chasing begins. We can also help with buildings that are already built.'],
+  ['Do I need an electrical design for a small house?','Every building benefits from a plan. The scope scales with the size and complexity of the project, so a small house needs a simpler package than a large one.'],
+  ['Do you also carry out the installation?','Design, supervision and installation are separate services. We confirm which of them you want, and what each includes, before work starts.'],
+  ['Do you work outside Satna?','We are starting in Satna, Madhya Pradesh. For projects elsewhere, send an enquiry and we will tell you what is possible.']
+ ],
+ services:[
+  ['Can I take your design to another contractor?','Yes. Design consultancy produces drawings and schedules that any suitable contractor can work from.'],
+  ['What is the difference between supervision and installation?','Supervision means we inspect and report on someone else’s work against the design. Installation means we carry out the work ourselves. They are scoped and agreed separately.'],
+  ['Can you check an electrical system that is already installed?','Yes. The Electrical Safety & Audit service assesses an existing installation and gives recommendations for improvement.'],
+  ['Do you offer ongoing maintenance?','Yes, through periodic inspections and Annual Maintenance Contracts, with the scope agreed for each site.']
+ ],
+ blueprint:[
+  ['How long does the Blueprint take?','It depends on the size and complexity of the building and how quickly decisions are made. We confirm a timeline after reviewing your drawings.'],
+  ['Is the Blueprint only for new houses?','It is most useful before construction, but it can also be prepared for a major renovation.'],
+  ['Will my electrician be able to use the drawings?','That is the purpose. The drawings, schedules and BOQ are prepared so that a contractor can price and install from them.'],
+  ['What if my plans change?','Tell us early. Changes are easiest before the design is approved, and we can revise drawings within the agreed scope.']
+ ],
+ contact:[
+  ['What should I include in my enquiry?','The type of building, its location and approximate size, the construction stage, and the help you are looking for. Floor plans are useful if you have them.'],
+  ['Is the consultation free?','Your first call with us is free. If we need to visit your site, the site visit is charged. We confirm the charges with you before we visit.'],
+  ['What happens after I send an enquiry?','We review the details and contact you to discuss the project and the next steps.']
+ ]
+};
+var BLOG=[
+ {id:'layout',tag:'Planning',title:'Why does every house need an electrical layout?',intro:'An electrical layout is a drawing that fixes where every light, socket, switch, circuit and distribution board goes before the walls are finished. Without it, positions are decided on site, one room at a time, and the gaps show up after plastering and interior work.',points:['Points are matched to furniture, appliances and how each room will actually be used.','Heavy appliances such as air conditioners, geysers and kitchen equipment get their own planned circuits.','The distribution board location and spare ways are decided early.','Conduit routes can include provisions for future loads.','Your builder, electrician and interior designer work from the same drawing.']},
+ {id:'protection',tag:'Safety',title:'MCB vs RCCB vs RCBO',intro:'These three devices sit side by side in a distribution board and are often confused. Each protects against something different.',points:['MCB (miniature circuit breaker): protects a circuit and its cable against overload and short circuit. It does not detect earth leakage.','RCCB (residual current circuit breaker): detects leakage current to earth and trips to reduce the risk of electric shock. It does not protect against overload or short circuit, so it needs an MCB or fuse in the circuit.','RCBO: combines both functions in one device for a single circuit, so it responds to overload, short circuit and earth leakage.','The right arrangement depends on the circuits, loads and layout of the building, and is decided during design.']},
+ {id:'earthing',tag:'Safety',title:'Why proper earthing is important',intro:'Earthing connects the exposed metal parts of an electrical system to the ground through a low-resistance path. If a fault energises a metal body, current has a safe path to flow and the protective device can trip quickly.',points:['It reduces the risk of shock from an appliance or equipment with a fault.','It lets breakers and residual current devices operate as designed.','It helps protect sensitive electronic equipment.','It needs a suitable earth electrode, correct conductors, secure joints and periodic testing, because soil conditions and corrosion change over time.','It should be planned as part of the design, not added after installation.']},
+ {id:'load',tag:'Design',title:'How to calculate electrical load',intro:'Load calculation estimates how much electrical demand a building will place on its supply, so that the supply, boards, cables and protective devices can be sized correctly.',points:['List every load: lighting, fans, sockets, air conditioners, geysers, kitchen and laundry appliances, pumps and any planned additions.','Note the rating of each in watts. Connected load is the total of these ratings.','Not every load runs at the same time, so a diversity or demand factor is applied to estimate maximum demand. Suitable factors depend on the building type and the applicable standards.','For a single-phase supply, current is power divided by voltage and power factor. Three-phase supplies use a different formula.','Allow for future loads, then choose the supply arrangement and main protection.']},
+ {id:'cable',tag:'Design',title:'Why cable sizing matters',intro:'A cable that is too small for its load heats up, wastes energy and can become a fire risk. A cable far larger than needed adds cost with no benefit.',points:['Current carrying capacity: the cable must carry the load current continuously without overheating.','Voltage drop: long runs need larger conductors so that equipment receives adequate voltage.','Installation method and grouping: cables in conduit, bunched together or in warm locations carry less current.','Short circuit withstand: the cable must tolerate fault current until the protective device operates.','The breaker rating, cable size and load should be chosen together as one set.']},
+ {id:'sld',tag:'Drawings',title:'What is a Single Line Diagram (SLD)?',intro:'A Single Line Diagram shows an entire electrical system on one page using single lines and standard symbols, from the incoming supply through meters, main switches and distribution boards to the final circuits.',points:['It records the ratings of the incoming supply, main switches, busbars and protective devices.','It shows how loads are grouped across distribution boards and phases.','It helps contractors, inspectors and maintenance teams understand the system quickly.','It is the base document for fault finding, expansion and future audits.']},
+ {id:'mistakes',tag:'Construction',title:'Common electrical mistakes during house construction',intro:'Most electrical problems in new houses trace back to decisions that were never made at the planning stage.',points:['Starting conduit work without a layout.','Using one cable size and one breaker rating everywhere.','Sharing one circuit between several heavy appliances.','Providing too few sockets, then relying on extension boards.','Skipping earthing checks or using a poor earth connection.','Leaving out RCCB or RCBO protection where it is needed.','Placing the distribution board in an inconvenient spot with no spare ways.','Keeping no drawings or records, so later repairs become guesswork.']},
+ {id:'points',tag:'Planning',title:'How to plan electrical points before interior work',intro:'Electrical points are cheapest to change on paper. Once furniture and finishes are fixed, moving them means breaking walls.',points:['Get the furniture layout for every room before conduit work starts.','Mark bed, sofa, TV, study and dining positions, and place sockets and switches to suit them.','Decide kitchen appliance positions and heights, including chimney, hob, refrigerator and microwave.','Plan lighting in layers (general, task and accent) with switching that matches how the room is used.','Provide points for air conditioners, geysers, water purifiers and other fixed appliances.','Add data, TV and spare conduits for future needs.','Confirm switch and socket heights with your interior designer.']}
+];
+var PROJECTS=[
+ ['residential','Residential','3-bedroom house layout','Typical scope: lighting layout, power layout, DB schedule.','residential'],
+ ['commercial','Commercial','Small office layout','Typical scope: power distribution, lighting layout, load calculation.','commercial'],
+ ['industrial','Industrial','Workshop and production bay','Typical scope: power distribution, panel planning, SLD.','industrial'],
+ ['smart','Smart Home','2-bedroom smart home','Typical scope: smart lighting, sensors, switch planning.','smart'],
+ ['residential','Residential','Renovation: points and circuits','Typical scope: circuit review, new layout, protection upgrade.','smart'],
+ ['commercial','Commercial','Showroom and storage','Typical scope: lighting design, DB schedule, cable schedule.','commercial'],
+ ['industrial','Industrial','Warehouse and dispatch','Typical scope: load distribution, lighting, earthing plan.','industrial'],
+ ['smart','Smart Home','Automation-ready apartment','Typical scope: conduit provisions, controls, lighting scenes.','residential']
+];
+
+/* ---------- drawings ---------- */
+var PLANS={
+ residential:{rooms:[[20,20,170,120,'LIVING'],[190,20,190,70,'KITCHEN'],[190,90,100,50,'DINING'],[290,90,90,50,'UTILITY'],[20,140,120,120,'BEDROOM 1'],[140,140,120,120,'BEDROOM 2'],[260,140,120,120,'BEDROOM 3']],db:[24,124],name:'POWER & LIGHTING'},
+ commercial:{rooms:[[20,20,120,90,'RECEPTION'],[140,20,240,150,'OPEN OFFICE'],[20,110,60,60,'CABIN'],[80,110,60,60,'CABIN'],[20,170,150,90,'MEETING'],[170,170,100,90,'PANTRY'],[270,170,110,90,'SERVER']],db:[274,246],name:'POWER DISTRIBUTION'},
+ industrial:{rooms:[[20,20,260,170,'PRODUCTION BAY'],[280,20,100,80,'STORE'],[280,100,100,90,'OFFICE'],[20,190,200,70,'DISPATCH'],[220,190,160,70,'PANEL ROOM']],db:[224,246],mach:[[40,50,60,40],[120,50,60,40],[200,50,60,40],[40,120,60,40],[120,120,60,40],[200,120,60,40]],name:'MACHINE LOAD LAYOUT'},
+ smart:{rooms:[[20,20,190,130,'LIVING'],[210,20,170,70,'KITCHEN'],[210,90,170,60,'MASTER'],[20,150,180,110,'BEDROOM'],[200,150,90,110,'STUDY'],[290,150,90,110,'BATH']],db:[24,134],sensors:true,name:'SMART CONTROLS'}
+};
+function planSVG(kind){
+  var P=PLANS[kind]||PLANS.residential, s='<svg viewBox="0 0 400 280" role="img" aria-label="Illustrative electrical layout, sample only">';
+  s+='<rect class="p-wall" x="20" y="20" width="360" height="240"/>';
+  P.rooms.forEach(function(r){
+    var x=r[0],y=r[1],w=r[2],h=r[3];
+    s+='<rect class="p-room" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/><text class="p-txt" x="'+(x+6)+'" y="'+(y+11)+'">'+r[4]+'</text>';
+    var cols=Math.max(1,Math.round(w/80)),rows=Math.max(1,Math.round(h/80));
+    for(var i=0;i<cols;i++)for(var j=0;j<rows;j++){
+      var cx=x+w*(i+.5)/cols,cy=y+h*(j+.5)/rows+(rows===1?4:0);
+      s+='<circle class="p-light" cx="'+cx+'" cy="'+cy+'" r="4.5"/><path class="p-light" d="M'+(cx-3.2)+' '+(cy-3.2)+'L'+(cx+3.2)+' '+(cy+3.2)+'M'+(cx+3.2)+' '+(cy-3.2)+'L'+(cx-3.2)+' '+(cy+3.2)+'"/>';
+    }
+    s+='<rect class="p-sock" x="'+(x+4)+'" y="'+(y+h/2-2.5)+'" width="5" height="5"/><rect class="p-sock" x="'+(x+w-9)+'" y="'+(y+h/2-2.5)+'" width="5" height="5"/>';
+    if(P.sensors){var sx=x+w-14,sy=y+14;s+='<path class="p-sensor" d="M'+sx+' '+(sy-5)+'L'+(sx+5)+' '+sy+'L'+sx+' '+(sy+5)+'L'+(sx-5)+' '+sy+'Z"/>';}
+  });
+  if(P.mach)P.mach.forEach(function(m){s+='<rect class="p-mach" x="'+m[0]+'" y="'+m[1]+'" width="'+m[2]+'" height="'+m[3]+'"/>';});
+  s+='<rect class="p-db" x="'+P.db[0]+'" y="'+P.db[1]+'" width="16" height="12"/><text class="p-dbtxt" x="'+(P.db[0]+8)+'" y="'+(P.db[1]+8.5)+'">DB</text></svg>';
+  return s;
+}
+function legend(sensors){
+  return '<div class="legend"><span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle class="p-light" cx="6" cy="6" r="4.5"/></svg>Light point</span><span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect class="p-sock" x="2" y="2" width="8" height="8"/></svg>Socket</span><span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect class="p-db" x="0" y="2" width="12" height="8"/></svg>Distribution board</span>'+(sensors?'<span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path class="p-sensor" d="M6 1L11 6L6 11L1 6Z"/></svg>Sensor</span>':'')+'</div>';
+}
+function sheet(kind,code,title){
+  return '<div class="sheet-body">'+planSVG(kind)+'</div>'+legend(kind==='smart')+'<figcaption class="title-block"><div><span>Sheet</span><b>'+code+'</b></div><div><span>Title</span><b>'+title+'</b></div><div><span>Scale</span><b>NTS</b></div><div><span>Status</span><b>Sample only</b></div></figcaption>';
+}
+function drops(){
+  var xs=[80,187,293,400],names=['LIGHTING','SOCKETS','AIR CON','GEYSER'],s='';
+  xs.forEach(function(x,i){
+    var d=(.75+i*.12)+'s';
+    s+='<line class="s-line draw" pathLength="1" style="animation-delay:'+d+'" x1="'+x+'" y1="268" x2="'+x+'" y2="300"/>';
+    s+='<rect class="s-box" x="'+(x-28)+'" y="300" width="56" height="30"/><text class="s-txt" x="'+x+'" y="319">MCB</text>';
+    s+='<line class="s-line draw" pathLength="1" style="animation-delay:'+d+'" x1="'+x+'" y1="330" x2="'+x+'" y2="354"/>';
+    s+='<circle class="s-dot" cx="'+x+'" cy="360" r="5"/><text class="s-txt" x="'+x+'" y="384">'+names[i]+'</text>';
+  });
+  return s;
+}
+
+
+/* ---------- poster illustrations (flat, colourful, original) ---------- */
+var SV='<svg viewBox="0 0 320 250" aria-hidden="true" focusable="false">';
+function artDesign(){return SV+'<circle cx="262" cy="56" r="46" fill="#FFC83D"/><rect x="34" y="46" width="176" height="140" rx="8" fill="#0A1A33"/><rect x="50" y="62" width="144" height="108" fill="none" stroke="#fff" stroke-width="2"/><path d="M122 62V170M122 112H194" stroke="#fff" stroke-width="2" fill="none"/><g fill="#FFDF7F"><circle cx="86" cy="86" r="6"/><circle cx="86" cy="146" r="6"/><circle cx="158" cy="87" r="6"/><circle cx="158" cy="141" r="6"/></g><g fill="#00B0F0"><rect x="52" y="108" width="7" height="7"/><rect x="185" y="116" width="7" height="7"/><rect x="118" y="150" width="7" height="7"/></g><rect x="34" y="204" width="176" height="20" rx="4" fill="#fff" stroke="#0A1A33" stroke-width="2.5"/><path d="M52 204v9M70 204v13M88 204v9M106 204v13M124 204v9M142 204v13M160 204v9M178 204v13M196 204v9" stroke="#0A1A33" stroke-width="2"/><path d="M262 28a28 28 0 0 0-14 52v10h28V80a28 28 0 0 0-14-52z" fill="#fff" stroke="#0A1A33" stroke-width="3"/><path d="M254 90h16M256 98h12" stroke="#0A1A33" stroke-width="3" stroke-linecap="round"/><path d="M255 64l7-12 7 12" fill="none" stroke="#FF7A59" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M262 8v10M232 20l7 7M292 20l-7 7M224 52h10M290 52h10" stroke="#0A1A33" stroke-width="3" stroke-linecap="round"/><g transform="rotate(-38 250 190)"><rect x="204" y="180" width="92" height="20" rx="3" fill="#FF7A59"/><path d="M296 180l22 10-22 10z" fill="#FFF1B8"/><path d="M310 186l8 4-8 4z" fill="#0A1A33"/><rect x="204" y="180" width="16" height="20" fill="#0A1A33"/></g></svg>';}
+function artSafety(){return SV+'<circle cx="52" cy="52" r="28" fill="#fff" opacity=".3"/><circle cx="276" cy="204" r="38" fill="#fff" opacity=".22"/><path d="M160 20 238 50V118c0 48-32 82-78 100C114 200 82 166 82 118V50Z" fill="#fff"/><path d="M160 42 218 64V118c0 36-24 62-58 78C126 180 102 154 102 118V64Z" fill="#0A1A33"/><path d="M168 78 140 128h18l-6 38 32-56h-20z" fill="#FFDF7F"/><circle cx="240" cy="192" r="26" fill="#7BE0B5" stroke="#0A1A33" stroke-width="3"/><path d="M228 192l8 8 15-17" fill="none" stroke="#0A1A33" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 142v28M40 170h40M47 182h26M54 194h12" stroke="#0A1A33" stroke-width="4" stroke-linecap="round" fill="none"/></svg>';}
+function artSmart(){return SV+'<circle cx="266" cy="46" r="30" fill="#FFDF7F"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M126 52a50 50 0 0 1 68 0"/><path d="M138 66a32 32 0 0 1 44 0"/></g><circle cx="160" cy="80" r="5" fill="#fff"/><path d="M60 134 160 92 260 134Z" fill="#0A1A33"/><rect x="82" y="134" width="156" height="84" fill="#fff"/><rect x="100" y="152" width="36" height="30" rx="3" fill="#FFDF7F"/><rect x="184" y="152" width="36" height="30" rx="3" fill="#FFDF7F"/><rect x="144" y="170" width="32" height="48" rx="3" fill="#0A1A33"/><circle cx="170" cy="196" r="2.5" fill="#FFDF7F"/><path d="M14 218H306" stroke="#0A1A33" stroke-width="4" stroke-linecap="round"/><rect x="250" y="146" width="46" height="84" rx="8" fill="#0A1A33" stroke="#fff" stroke-width="3"/><rect x="258" y="166" width="30" height="12" rx="6" fill="#FFDF7F"/><circle cx="281" cy="172" r="4" fill="#0A1A33"/><rect x="258" y="188" width="30" height="12" rx="6" fill="#00B0F0"/><circle cx="265" cy="194" r="4" fill="#fff"/><rect x="266" y="154" width="14" height="4" rx="2" fill="#fff" opacity=".6"/></svg>';}
+function artIndustry(){return SV+'<circle cx="70" cy="50" r="28" fill="#FFDF7F"/><path d="M76 30 60 54h10l-4 18 18-26H74z" fill="#0A1A33"/><rect x="28" y="138" width="170" height="80" fill="#00B0F0"/><path d="M28 138V108L62 138V108L96 138V108L130 138V108L164 138V108L198 138Z" fill="#00B0F0"/><rect x="172" y="80" width="16" height="60" fill="#fff"/><g fill="#FFDF7F"><rect x="44" y="156" width="26" height="22"/><rect x="82" y="156" width="26" height="22"/><rect x="120" y="156" width="26" height="22"/><rect x="158" y="156" width="26" height="22"/></g><rect x="100" y="188" width="38" height="30" fill="#0A1A33"/><path d="M10 218H310" stroke="#fff" stroke-width="3" opacity=".6"/><path d="M244 218 262 96 280 218M238 96H286M230 128H294M251 170 267 128M273 170 257 128" fill="none" stroke="#FFDF7F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff"><circle cx="238" cy="96" r="4"/><circle cx="286" cy="96" r="4"/><circle cx="230" cy="128" r="4"/><circle cx="294" cy="128" r="4"/></g><path d="M230 128Q210 156 190 132M238 96Q206 124 182 92M286 96Q304 108 318 100M294 128Q308 140 320 132" fill="none" stroke="#fff" stroke-width="2"/></svg>';}
+function artAmc(){var s=SV+'<circle cx="46" cy="60" r="30" fill="#fff" opacity=".55"/><rect x="78" y="30" width="132" height="178" rx="10" fill="#0A1A33"/><rect x="92" y="44" width="104" height="26" rx="4" fill="#12284A"/><circle cx="106" cy="57" r="5" fill="#7BE0B5"/><rect x="120" y="53" width="60" height="8" rx="4" fill="#fff" opacity=".5"/>';
+  for(var r=0;r<4;r++)for(var c=0;c<4;c++){var x=92+c*26,y=84+r*30,on=(r+c)%3!==0;s+='<rect x="'+x+'" y="'+y+'" width="22" height="24" rx="3" fill="#fff"/><rect x="'+(x+7)+'" y="'+(y+(on?3:13))+'" width="8" height="8" rx="2" fill="'+(on?'#FFC83D':'#00B0F0')+'"/>';}
+  s+='<g transform="rotate(30 262 96)"><rect x="255" y="52" width="14" height="100" rx="7" fill="#FFC83D" stroke="#0A1A33" stroke-width="3"/><circle cx="262" cy="46" r="18" fill="#FFC83D" stroke="#0A1A33" stroke-width="3"/><rect x="255" y="22" width="14" height="24" fill="#BFEFDD"/></g>';
+  s+='<g transform="translate(222 168)"><rect width="76" height="64" rx="8" fill="#fff" stroke="#0A1A33" stroke-width="3"/><path d="M0 8a8 8 0 0 1 8-8h60a8 8 0 0 1 8 8v12H0z" fill="#FF7A59"/><g fill="#0A1A33"><circle cx="18" cy="36" r="3.5"/><circle cx="38" cy="36" r="3.5"/><circle cx="58" cy="36" r="3.5"/><circle cx="18" cy="51" r="3.5"/><circle cx="38" cy="51" r="3.5"/></g><path d="M52 51l4 4 8-9" fill="none" stroke="#17B26A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>';
+  return s;}
+function artSite(){return SV+'<circle cx="276" cy="48" r="26" fill="#FFDF7F"/><g fill="none" stroke="#0A1A33" stroke-width="4"><rect x="170" y="90" width="110" height="128"/><path d="M170 132H280M170 175H280M207 90V218M243 90V218"/></g><rect x="170" y="175" width="37" height="43" fill="#00B0F0"/><rect x="243" y="132" width="37" height="43" fill="#00B0F0"/><path d="M140 218V36" stroke="#FF7A59" stroke-width="9"/><path d="M108 40H264" stroke="#FF7A59" stroke-width="9"/><rect x="100" y="30" width="16" height="22" fill="#0A1A33"/><path d="M236 44V84" stroke="#0A1A33" stroke-width="3"/><rect x="226" y="84" width="20" height="14" fill="#0A1A33"/><rect x="30" y="50" width="74" height="96" rx="8" fill="#fff" stroke="#0A1A33" stroke-width="4"/><rect x="52" y="42" width="30" height="14" rx="4" fill="#0A1A33"/><path d="M44 80l6 6 10-12M44 106l6 6 10-12" fill="none" stroke="#17B26A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M68 80h24M68 106h24M44 130h48" stroke="#0A1A33" stroke-width="4" stroke-linecap="round" opacity=".55"/><path d="M30 218a50 44 0 0 1 100 0z" fill="#FFC83D" stroke="#0A1A33" stroke-width="4"/><rect x="20" y="214" width="120" height="14" rx="7" fill="#FFC83D" stroke="#0A1A33" stroke-width="4"/><path d="M80 176V200" stroke="#0A1A33" stroke-width="5"/><path d="M10 234H310" stroke="#0A1A33" stroke-width="3" opacity=".5"/></svg>';}
+var POSTERS={
+ design:{cls:'pos-yellow',head:'Plan before you wire.',art:artDesign},
+ safety:{cls:'pos-cyan',head:'Safety, designed in.',art:artSafety},
+ execution:{cls:'pos-sky',head:'Built the way it was drawn.',art:artSite},
+ smart:{cls:'pos-blue',head:'A home that thinks ahead.',art:artSmart},
+ consulting:{cls:'pos-navy',head:'Power planned for work.',art:artIndustry},
+ amc:{cls:'pos-mint',head:'Checked and maintained.',art:artAmc}
+};
+function posterCard(s){
+  var P=POSTERS[s.id];
+  return '<a class="poster '+P.cls+'" href="#services-'+s.id+'">'+P.art()+'<div class="poster-text"><span class="poster-kicker">'+s.code+' &middot; '+esc(s.title)+'</span><h3>'+P.head+'</h3><p>'+esc(s.summary)+'</p><span class="poster-link">View details '+ic('arrow')+'</span></div></a>';
+}
+function posterStatic(s){
+  var P=POSTERS[s.id];
+  return '<div class="poster svc-poster '+P.cls+'">'+P.art()+'<div class="poster-text"><h3>'+P.head+'</h3></div></div>';
+}
+
+
+var SW='<svg viewBox="0 0 520 360" aria-hidden="true" focusable="false">';
+function artBlueprint(){return SW+'<circle cx="420" cy="70" r="56" fill="#FFDF7F"/><g transform="rotate(-6 250 190)"><rect x="70" y="70" width="330" height="230" rx="8" fill="#2F6BFF" stroke="#0A1A33" stroke-width="4"/><g stroke="#fff" stroke-opacity=".28" stroke-width="1"><path d="M70 110H400M70 150H400M70 190H400M70 230H400M70 270H400M110 70V300M150 70V300M190 70V300M230 70V300M270 70V300M310 70V300M350 70V300M390 70V300"/></g><g fill="none" stroke="#fff" stroke-width="3"><rect x="100" y="100" width="270" height="170"/><path d="M200 100V190H100M200 190H270V270M270 150H370"/></g><g fill="#FFDF7F"><circle cx="150" cy="145" r="7"/><circle cx="150" cy="235" r="7"/><circle cx="235" cy="145" r="7"/><circle cx="320" cy="125" r="7"/><circle cx="320" cy="220" r="7"/></g><g fill="#00E0B0"><rect x="104" y="180" width="9" height="9"/><rect x="195" y="230" width="9" height="9"/><rect x="360" y="170" width="9" height="9"/></g><rect x="104" y="104" width="20" height="14" fill="#FF7A59"/></g><path d="M70 304c-30 0-44-18-44-40 0-20 12-34 32-34" fill="none" stroke="#0A1A33" stroke-width="4" stroke-linecap="round"/><rect x="26" y="262" width="36" height="42" rx="8" fill="#fff" stroke="#0A1A33" stroke-width="4"/><g transform="rotate(40 400 280)"><rect x="330" y="268" width="140" height="24" rx="4" fill="#FF7A59" stroke="#0A1A33" stroke-width="4"/><path d="M470 268l32 12-32 12z" fill="#FFF1B8" stroke="#0A1A33" stroke-width="4" stroke-linejoin="round"/><rect x="330" y="268" width="24" height="24" fill="#0A1A33"/></g><path d="M440 150a30 30 0 0 0-15 56v10h30v-10a30 30 0 0 0-15-56z" fill="#fff" stroke="#0A1A33" stroke-width="4"/><path d="M431 224h18M433 233h14" stroke="#0A1A33" stroke-width="4" stroke-linecap="round"/><path d="M432 188l8-14 8 14" fill="none" stroke="#FF7A59" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';}
+function artProjects(){return SW+'<circle cx="90" cy="70" r="46" fill="#FFDF7F"/><g stroke="#0A1A33" stroke-width="4"><path d="M24 316H496" fill="none" stroke-linecap="round"/></g><path d="M40 316V210L110 160 180 210V316Z" fill="#fff" stroke="#0A1A33" stroke-width="4" stroke-linejoin="round"/><rect x="62" y="228" width="34" height="30" rx="3" fill="#FFDF7F" stroke="#0A1A33" stroke-width="3"/><rect x="124" y="228" width="34" height="30" rx="3" fill="#FFDF7F" stroke="#0A1A33" stroke-width="3"/><rect x="92" y="272" width="36" height="44" rx="3" fill="#0A1A33"/><rect x="200" y="110" width="110" height="206" fill="#00B0F0" stroke="#0A1A33" stroke-width="4"/><g fill="#FFDF7F" stroke="#0A1A33" stroke-width="3"><rect x="216" y="130" width="24" height="22"/><rect x="262" y="130" width="24" height="22"/><rect x="216" y="172" width="24" height="22"/><rect x="262" y="172" width="24" height="22"/><rect x="216" y="214" width="24" height="22"/><rect x="262" y="214" width="24" height="22"/></g><rect x="238" y="266" width="34" height="50" fill="#0A1A33"/><path d="M330 316V220L360 190V220L390 190V220L420 190V220L450 190V316Z" fill="#FF7A59" stroke="#0A1A33" stroke-width="4" stroke-linejoin="round"/><rect x="458" y="150" width="20" height="166" fill="#fff" stroke="#0A1A33" stroke-width="4"/><g fill="#FFDF7F" stroke="#0A1A33" stroke-width="3"><rect x="344" y="244" width="26" height="22"/><rect x="388" y="244" width="26" height="22"/></g><path d="M262 56 244 92h16l-6 28 26-40h-16z" fill="#FFDF7F" stroke="#0A1A33" stroke-width="3" stroke-linejoin="round"/><g fill="#fff" stroke="#0A1A33" stroke-width="3"><circle cx="360" cy="86" r="9"/><circle cx="406" cy="62" r="6"/><circle cx="452" cy="100" r="8"/></g></svg>';}
+function posterWide(cls,eyebrow,title,text,art,cta){
+  return '<div class="poster-wide '+cls+'">'+art()+'<div class="pw-text"><p class="eyebrow" style="color:inherit;opacity:.8">'+eyebrow+'</p><h2>'+title+'</h2><p>'+text+'</p>'+cta+'</div></div>';
+}
+
+
+/* ---------- drawing gallery ---------- */
+var DRAWINGS=[
+ {src:'drawing-1.webp',w:1420,h:930,code:'Layout 1',title:'Point wiring layout',alt:'Floor plan showing numbered light points, ceiling fans, AC points and switchboards in rooms G1 to G8, with dashed lines showing which switchboard controls each point',text:'Lights, fans, AC points and switchboards, numbered room by room.'},
+ {src:'drawing-3.webp',w:1506,h:961,code:'Layout 2',title:'Point wiring layout',alt:'Floor plan with numbered lights, fans, AC points and switchboards, and an open area, with dashed lines linking each point to its switchboard',text:'Each switchboard shown with the lights and fans it controls.'},
+ {src:'drawing-4.webp',w:1600,h:905,code:'Power wiring',title:'3-phase wiring circuit diagram',alt:'Floor plan with colour-coded 3-phase wiring from the distribution board, with a colour coding list for R, Y and B phases, earthing and inverter point',text:'Colour-coded R, Y and B phase runs, earthing and inverter point.'}
+];
+function drawCard(d,i){
+  return '<button type="button" class="draw-card" data-i="'+i+'" aria-label="View larger: '+esc(d.title)+'"><img src="'+d.src+'" width="'+d.w+'" height="'+d.h+'" alt="'+esc(d.alt)+'" loading="lazy"><span class="draw-cap"><span class="code">'+esc(d.code)+'</span><b>'+esc(d.title)+'</b><span>'+esc(d.text)+'</span></span></button>';
+}
+var lbOpener=null;
+function openLB(i){
+  var d=DRAWINGS[i];if(!d)return;
+  $('#lb-img').src=d.src;$('#lb-img').alt=T(d.alt);$('#lb-cap').textContent=T(d.title);
+  lbOpener=document.activeElement;$('#lightbox').hidden=false;$('#lb-close').focus();
+}
+function closeLB(){$('#lightbox').hidden=true;$('#lb-img').removeAttribute('src');if(lbOpener&&lbOpener.focus)lbOpener.focus();}
+document.addEventListener('click',function(e){
+  var c=e.target.closest&&e.target.closest('.draw-card');
+  if(c){openLB(+c.getAttribute('data-i'));return;}
+  if(e.target.id==='lb-close'||e.target.id==='lightbox')closeLB();
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#lightbox').hidden)closeLB();});
+
+
+/* ---------- calculator art ---------- */
+function artCalc(){var s=SW+'<circle cx="408" cy="84" r="54" fill="#FFDF7F"/><path d="M420 38 388 92h24l-8 40 40-58h-24z" fill="#0A1A33"/><g transform="rotate(-5 230 200)"><rect x="104" y="56" width="250" height="290" rx="20" fill="#0A1A33"/><rect x="128" y="80" width="202" height="70" rx="10" fill="#BFEFDD"/><g fill="#0A1A33"><rect x="148" y="116" width="22" height="22" rx="3"/><rect x="180" y="100" width="22" height="38" rx="3"/><rect x="212" y="88" width="22" height="50" rx="3"/><rect x="244" y="106" width="22" height="32" rx="3"/></g><circle cx="300" cy="104" r="8" fill="#FFC83D"/>';
+  var cols=['#FFDF7F','#FFFFFF','#00B0F0'];
+  for(var r=0;r<4;r++)for(var c=0;c<4;c++){s+='<rect x="'+(128+c*52)+'" y="'+(172+r*40)+'" width="42" height="30" rx="7" fill="'+(c===3?'#FF7A59':cols[(r+c)%3])+'"/>';}
+  return s+'</g></svg>';}
+
+/* ---------- load calculator ---------- */
+var APPL=[['light','LED light point',12],['fan','Ceiling fan',75],['tv','Television',100],['fridge','Refrigerator',250],['wm','Washing machine',500],['ro','Water purifier (RO)',50],['mixer','Mixer grinder',750],['mw','Microwave oven',1200],['ind','Induction cooktop',2000],['geyser','Water heater (geyser)',2000],['ac','Air conditioner (1.5 ton)',1800],['pump','Water pump (1 HP)',750]];
+var HEAVY=['ac','geyser','ind','mw','wm','pump'];
+var PRESETS={
+ '1 BHK':{light:8,fan:3,tv:1,fridge:1,wm:1,ro:1,mixer:1,geyser:1,ac:1},
+ '2 BHK':{light:14,fan:5,tv:2,fridge:1,wm:1,ro:1,mixer:1,mw:1,geyser:2,ac:2,pump:1},
+ '3 BHK':{light:22,fan:8,tv:3,fridge:1,wm:1,ro:1,mixer:1,mw:1,ind:1,geyser:3,ac:3,pump:1}
+};
+var qty={};
+function renderCalc(){
+  var root=$('#calc-root');if(!root)return;
+  var rows=APPL.map(function(a){
+    return '<div class="calc-row"><div class="calc-name"><b id="n-'+a[0]+'">'+esc(a[1])+'</b><span>'+a[2]+' W</span></div><div class="stepper"><button type="button" data-k="'+a[0]+'" data-d="-1" aria-label="Decrease" aria-describedby="n-'+a[0]+'">&minus;</button><output id="q-'+a[0]+'">0</output><button type="button" data-k="'+a[0]+'" data-d="1" aria-label="Increase" aria-describedby="n-'+a[0]+'">+</button></div></div>';
+  }).join('');
+  root.innerHTML='<div class="sec-head"><p class="eyebrow">Quick tool</p><h2>Home electrical load estimator</h2><p class="lead">Pick the appliances you plan to use. You will see a rough idea of the connected load, the current and the circuits to plan.</p></div>'
+   +'<div class="calc"><div><p class="hint">Start from a typical home, then adjust.</p><div class="presets"><button type="button" class="preset" data-p="1 BHK">1 BHK</button><button type="button" class="preset" data-p="2 BHK">2 BHK</button><button type="button" class="preset" data-p="3 BHK">3 BHK</button><button type="button" class="preset" data-p="clear">Clear all</button></div><div class="calc-rows">'+rows+'</div><p class="hint" style="margin-top:12px">Ratings shown are typical. Check your appliance labels for the exact values.</p></div>'
+   +'<div class="calc-result" aria-live="polite"><p class="eyebrow">Your estimate</p>'
+   +'<div class="res main"><span>Total connected load</span><b id="r-conn">0.00 kW</b></div>'
+   +'<div class="df"><label for="c-df"><span>Assumed demand factor</span><output id="c-dfv">70%</output></label><input type="range" id="c-df" min="50" max="100" step="5" value="70"><small>Not every appliance runs at the same time. This is an assumption you can change, not a rule.</small></div>'
+   +'<div class="res"><span>Indicative maximum demand</span><b id="r-dem">0.00 kW</b></div>'
+   +'<div class="res"><span>Approximate current</span><b id="r-cur">0.0 A</b></div>'
+   +'<div class="res"><span>Maximum demand with 25% spare for the future</span><b id="r-fut">0.00 kW</b></div>'
+   +'<div class="dedic"><span style="font-size:.85rem;color:var(--on-navy-muted)">Plan dedicated circuits for</span><ul id="r-ded"></ul></div>'
+   +'<small id="r-note"></small><small>Estimated for a 230 V single-phase supply with a power factor of 0.9.</small>'
+   +'<a class="btn btn-primary" href="#contact-blueprint">Get exact figures with a Blueprint '+ic('arrow')+'</a></div></div>'
+   +'<p class="note" style="margin-top:28px">This is a rough planning estimate based on typical ratings and an assumed demand factor. It is not an electrical design. The Complete Home Electrical Blueprint includes a proper room-by-room load calculation.</p>';
+  root.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button');if(!b||!root.contains(b))return;
+    if(b.hasAttribute('data-k')){var k=b.getAttribute('data-k'),d=+b.getAttribute('data-d');qty[k]=Math.max(0,Math.min(60,(qty[k]||0)+d));calcUpdate();}
+    else if(b.hasAttribute('data-p')){var p=b.getAttribute('data-p');qty={};if(PRESETS[p])Object.keys(PRESETS[p]).forEach(function(k){qty[k]=PRESETS[p][k];});calcUpdate();}
+  });
+  $('#c-df').addEventListener('input',calcUpdate);
+  calcUpdate();
+}
+function calcUpdate(){
+  var conn=0;
+  APPL.forEach(function(a){var q=qty[a[0]]||0;conn+=q*a[2];var o=$('#q-'+a[0]);if(o)o.textContent=q;});
+  var df=+$('#c-df').value/100,dem=conn*df,cur=dem/(230*0.9),fut=dem*1.25;
+  $('#c-dfv').textContent=Math.round(df*100)+'%';
+  $('#r-conn').textContent=(conn/1000).toFixed(2)+' kW';
+  $('#r-dem').textContent=(dem/1000).toFixed(2)+' kW';
+  $('#r-cur').textContent=cur.toFixed(1)+' A';
+  $('#r-fut').textContent=(fut/1000).toFixed(2)+' kW';
+  var items=[];
+  HEAVY.forEach(function(k){var q=qty[k]||0;if(q>0){var a=APPL.filter(function(x){return x[0]===k;})[0];items.push('<li><b>'+q+'</b> &times; <span>'+esc(a[1])+'</span></li>');}});
+  $('#r-ded').innerHTML=items.length?items.join(''):'<li><span>Add heavy appliances to see this.</span></li>';
+  $('#r-note').textContent=dem>=5000?T('At this level, ask your electricity company whether a single-phase or three-phase connection is needed.'):'';
+  if(lang==='hi')xlate($('#r-ded'),true);
+}
+
+/* ---------- Hindi / English ---------- */
+var lang='en',curPage='home';
+var HI={"Skip to content": "मुख्य सामग्री पर जाएँ", "Home": "होम", "About": "हमारे बारे में", "Services": "सेवाएँ", "Electrical Blueprint": "इलेक्ट्रिकल ब्लूप्रिंट", "Projects": "प्रोजेक्ट्स", "Knowledge Centre": "नॉलेज सेंटर", "Contact": "संपर्क", "Get a Consultation": "परामर्श लें", "Electrical design · Safety · Consulting": "इलेक्ट्रिकल डिज़ाइन · सुरक्षा · परामर्श", "Your Building Deserves Better": "आपकी इमारत को चाहिए", "Electrical Planning.": "बेहतर इलेक्ट्रिकल प्लानिंग।", "Professional Electrical Design, Safety & Consulting for Residential, Commercial and Industrial Spaces.": "रिहायशी, व्यावसायिक और औद्योगिक जगहों के लिए प्रोफ़ेशनल इलेक्ट्रिकल डिज़ाइन, सुरक्षा और परामर्श।", "Explore Our Services": "हमारी सेवाएँ देखें", "Satna, Madhya Pradesh · Beyond Wiring. Beyond Expectations.": "सतना, मध्य प्रदेश · वायरिंग से आगे। उम्मीदों से आगे।", "Sheet": "शीट", "Title": "शीर्षक", "Scale": "स्केल", "Status": "स्थिति", "Illustrative": "उदाहरण", "Who we are": "हम कौन हैं", "A consultancy for the part of the building you cannot see.": "इमारत के उस हिस्से के लिए कंसल्टेंसी, जो आपको दिखता नहीं।", "WATT YATRA is an electrical engineering and consulting company starting its work in Satna, Madhya Pradesh. We work alongside architects, civil engineers, builders and homeowners so that the electrical system is planned, documented and checked before it is built, not improvised after the walls are finished.": "WATT YATRA एक इलेक्ट्रिकल इंजीनियरिंग और कंसल्टिंग कंपनी है, जो सतना, मध्य प्रदेश से अपना काम शुरू कर रही है। हम आर्किटेक्ट, सिविल इंजीनियर, बिल्डर और घर-मालिकों के साथ मिलकर काम करते हैं, ताकि इलेक्ट्रिकल सिस्टम बनने से पहले ही प्लान, डॉक्यूमेंट और जाँचा जाए, दीवारें बन जाने के बाद जुगाड़ से नहीं।", "Electrical Planning Is Not Just About Wires. It’s About Safety, Efficiency and the Future.": "इलेक्ट्रिकल प्लानिंग सिर्फ़ तारों की बात नहीं है। यह सुरक्षा, कार्यक्षमता और भविष्य की बात है।", "About WATT YATRA": "WATT YATRA के बारे में", "The gap we close": "जो कमी हम दूर करते हैं", "Electrical planning is often left until the walls are up.": "इलेक्ट्रिकल प्लानिंग अक्सर दीवारें खड़ी होने तक टल जाती है।", "Architecture and civil work get detailed attention. Electrical work is frequently decided on site. These are the gaps we are set up to close.": "आर्किटेक्चर और सिविल काम पर पूरा ध्यान दिया जाता है, जबकि इलेक्ट्रिकल का फ़ैसला अक्सर साइट पर हो जाता है। ये वो कमियाँ हैं जिन्हें दूर करने के लिए हम तैयार हैं।", "No professional electrical layout before construction.": "निर्माण से पहले कोई प्रोफ़ेशनल इलेक्ट्रिकल लेआउट नहीं।", "Incorrect load calculations.": "लोड की गलत गणना।", "Improper cable sizing.": "केबल का गलत साइज़।", "Poor MCB, RCCB and RCBO selection.": "MCB, RCCB और RCBO का गलत चुनाव।", "Improper earthing and electrical protection.": "गलत अर्थिंग और इलेक्ट्रिकल प्रोटेक्शन।", "No dedicated circuits for heavy appliances.": "भारी उपकरणों के लिए अलग सर्किट नहीं।", "Poor lighting and switchboard planning.": "लाइटिंग और स्विचबोर्ड की कमज़ोर प्लानिंग।", "No provision for future expansion.": "आगे विस्तार के लिए कोई प्रावधान नहीं।", "Lack of electrical drawings and documentation.": "इलेक्ट्रिकल ड्रॉइंग और दस्तावेज़ों की कमी।", "Our services": "हमारी सेवाएँ", "Design, safety, supervision and maintenance under one roof.": "डिज़ाइन, सुरक्षा, सुपरविज़न और मेंटेनेंस, सब एक ही जगह।", "Each service is scoped separately, so you can engage us for design alone, or carry the project through to installation.": "हर सेवा अलग से तय होती है, इसलिए आप सिर्फ़ डिज़ाइन के लिए हमें चुन सकते हैं, या प्रोजेक्ट को इंस्टॉलेशन तक साथ ले जा सकते हैं।", "A · Electrical Design & Planning": "A · इलेक्ट्रिकल डिज़ाइन और प्लानिंग", "Plan before you wire.": "वायरिंग से पहले प्लान करें।", "The full electrical design for a building, prepared before installation starts.": "इमारत का पूरा इलेक्ट्रिकल डिज़ाइन, जो इंस्टॉलेशन शुरू होने से पहले तैयार हो जाता है।", "View details": "विवरण देखें", "B · Electrical Safety & Audit": "B · इलेक्ट्रिकल सेफ्टी और ऑडिट", "Safety, designed in.": "सुरक्षा, डिज़ाइन में ही शामिल।", "An independent look at an existing installation, with clear recommendations.": "मौजूदा इंस्टॉलेशन की स्वतंत्र जाँच, साफ़ सुझावों के साथ।", "C · Electrical Execution & Supervision": "C · इलेक्ट्रिकल एक्ज़ीक्यूशन और सुपरविज़न", "Built the way it was drawn.": "जैसा ड्रॉइंग में बना, वैसा ही बना।", "Installation and site supervision, kept clearly separate from design.": "इंस्टॉलेशन और साइट सुपरविज़न, जो डिज़ाइन से साफ़ तौर पर अलग रखे गए हैं।", "D · Smart Home & Modern Electrical Solutions": "D · स्मार्ट होम और आधुनिक इलेक्ट्रिकल समाधान", "A home that thinks ahead.": "ऐसा घर जो आगे की सोचता है।", "Modern controls and efficient lighting, planned into the wiring from the start.": "आधुनिक कंट्रोल और कम बिजली खाने वाली लाइटिंग, जिन्हें शुरू से ही वायरिंग में प्लान किया जाता है।", "E · Commercial & Industrial Electrical Consulting": "E · कमर्शियल और इंडस्ट्रियल इलेक्ट्रिकल कंसल्टिंग", "Power planned for work.": "काम के लिए प्लान की गई बिजली।", "Consultancy for offices, institutions and industrial facilities.": "ऑफिस, संस्थानों और औद्योगिक इकाइयों के लिए कंसल्टेंसी।", "F · Maintenance & AMC": "F · मेंटेनेंस और AMC", "Checked and maintained.": "जाँच और देखभाल, नियमित रूप से।", "Regular checks and upkeep that keep an installation safe and reliable.": "नियमित जाँच और देखभाल, जिससे इंस्टॉलेशन सुरक्षित और भरोसेमंद बना रहता है।", "Flagship service": "मुख्य सेवा", "Complete Home Electrical Blueprint": "कंप्लीट होम इलेक्ट्रिकल ब्लूप्रिंट", "Before electrical installation begins, we help you plan the complete electrical system professionally, so your electrician and builder work from drawings instead of guesswork.": "इलेक्ट्रिकल इंस्टॉलेशन शुरू होने से पहले हम आपको पूरे इलेक्ट्रिकल सिस्टम की प्रोफ़ेशनल प्लानिंग में मदद करते हैं, ताकि आपके इलेक्ट्रीशियन और बिल्डर अंदाज़े से नहीं, ड्रॉइंग से काम करें।", "Electrical and lighting layout": "इलेक्ट्रिकल और लाइटिंग लेआउट", "Power layout and load calculation": "पावर लेआउट और लोड कैलकुलेशन", "Circuit schedule and Single Line Diagram": "सर्किट शेड्यूल और Single Line Diagram", "DB schedule and cable schedule": "DB शेड्यूल और केबल शेड्यूल", "Earthing plan": "अर्थिंग प्लान", "BOQ and material specifications": "BOQ और मटेरियल स्पेसिफ़िकेशन", "See how it works": "देखें यह कैसे काम करता है", "Enquire about the Blueprint": "ब्लूप्रिंट के बारे में पूछें", "Light point": "लाइट पॉइंट", "Socket": "सॉकेट", "Distribution board": "डिस्ट्रीब्यूशन बोर्ड", "Power layout": "पावर लेआउट", "Sample only": "सिर्फ़ नमूना", "Why WATT YATRA": "WATT YATRA क्यों", "Planned first. Built on drawings. Checked on site.": "पहले प्लान, ड्रॉइंग पर निर्माण, साइट पर जाँच।", "Planned before it is built": "बनने से पहले प्लान", "Layouts, load calculations and circuit schedules are prepared before installation starts.": "लेआउट, लोड कैलकुलेशन और सर्किट शेड्यूल इंस्टॉलेशन शुरू होने से पहले तैयार किए जाते हैं।", "Documentation you can hand over": "हाथ में दिया जा सकने वाला दस्तावेज़", "Drawings, schedules and a BOQ give your builder or electrician a clear basis for pricing and work.": "ड्रॉइंग, शेड्यूल और BOQ से आपके बिल्डर या इलेक्ट्रीशियन को रेट और काम का साफ़ आधार मिलता है।", "Protection designed in": "प्रोटेक्शन डिज़ाइन में ही शामिल", "Protective device selection and earthing are part of the design, not an afterthought.": "प्रोटेक्टिव डिवाइस का चुनाव और अर्थिंग डिज़ाइन का हिस्सा हैं, बाद की सोच नहीं।", "Ready for what comes next": "आगे की ज़रूरतों के लिए तैयार", "Spare capacity and conduit provisions for future loads and smart controls.": "भविष्य के लोड और स्मार्ट कंट्रोल के लिए अतिरिक्त क्षमता और कंड्यूट का प्रावधान।", "Works with your project team": "आपकी प्रोजेक्ट टीम के साथ तालमेल", "We coordinate with architects, civil engineers, builders and interior designers.": "हम आर्किटेक्ट, सिविल इंजीनियर, बिल्डर और इंटीरियर डिज़ाइनर के साथ मिलकर काम करते हैं।", "Clear scope": "साफ़ दायरा", "Design, supervision and installation are separate services, agreed at the start.": "डिज़ाइन, सुपरविज़न और इंस्टॉलेशन अलग-अलग सेवाएँ हैं, जो शुरू में ही तय हो जाती हैं।", "How we work": "हम कैसे काम करते हैं", "A clear process from first call to final documents.": "पहली कॉल से अंतिम दस्तावेज़ तक एक साफ़ प्रक्रिया।", "Consult": "परामर्श", "We understand the project, the building and what you expect from the electrical system.": "हम प्रोजेक्ट, इमारत और इलेक्ट्रिकल सिस्टम से आपकी उम्मीदों को समझते हैं।", "Review": "जाँच", "We study your drawings and assess the site or existing installation.": "हम आपकी ड्रॉइंग देखते हैं और साइट या मौजूदा इंस्टॉलेशन का आकलन करते हैं।", "Design": "डिज़ाइन", "We prepare layouts, calculations, schedules and specifications.": "हम लेआउट, कैलकुलेशन, शेड्यूल और स्पेसिफ़िकेशन तैयार करते हैं।", "Approve": "मंज़ूरी", "You review the design with us and your project team. Changes are made before work begins.": "आप हमारे और अपनी प्रोजेक्ट टीम के साथ डिज़ाइन देखते हैं। काम शुरू होने से पहले बदलाव कर लिए जाते हैं।", "Supervise & hand over": "सुपरविज़न और हैंडओवर", "Where engaged, we check the work on site and issue the final documents.": "जहाँ हमें जोड़ा गया हो, वहाँ हम साइट पर काम की जाँच करते हैं और अंतिम दस्तावेज़ जारी करते हैं।", "Quick tool": "छोटा टूल", "Estimate your home’s electrical load.": "अपने घर का इलेक्ट्रिकल लोड जानें।", "Pick your appliances and see a quick estimate of connected load, current and the circuits to plan.": "अपने उपकरण चुनें और कनेक्टेड लोड, करंट और प्लान किए जाने वाले सर्किट का एक मोटा अंदाज़ा पाएँ।", "Try the load calculator": "लोड कैलकुलेटर आज़माएँ", "Who we work with": "हम किनके साथ काम करते हैं", "Residential, commercial and industrial projects.": "रिहायशी, व्यावसायिक और औद्योगिक प्रोजेक्ट।", "Homeowners and professionals who care about safety, quality and long-term reliability.": "घर-मालिक और प्रोफ़ेशनल, जो सुरक्षा, गुणवत्ता और लंबे समय की भरोसेमंद सेवा को महत्व देते हैं।", "Homeowners": "घर-मालिक", "Building a new house": "नया घर बनवा रहे हैं", "Renovation clients": "रेनोवेशन के ग्राहक", "Updating existing wiring and loads": "मौजूदा वायरिंग और लोड को अपडेट करना", "Architects & firms": "आर्किटेक्ट और फ़र्म", "Electrical input for architectural drawings": "आर्किटेक्चरल ड्रॉइंग के लिए इलेक्ट्रिकल इनपुट", "Civil engineers & builders": "सिविल इंजीनियर और बिल्डर", "Design and supervision support": "डिज़ाइन और सुपरविज़न में सहयोग", "Interior designers": "इंटीरियर डिज़ाइनर", "Points and lighting planned with the interiors": "इंटीरियर के साथ तय किए गए पॉइंट और लाइटिंग", "Commercial property owners": "व्यावसायिक प्रॉपर्टी के मालिक", "Offices, shops and mixed-use buildings": "ऑफिस, दुकानें और मिश्रित उपयोग की इमारतें", "Hotels, hospitals, schools & offices": "होटल, अस्पताल, स्कूल और ऑफिस", "Institutional and hospitality buildings": "संस्थागत और हॉस्पिटैलिटी इमारतें", "Industrial clients": "औद्योगिक ग्राहक", "Plants, workshops and warehouses": "प्लांट, वर्कशॉप और गोदाम", "Common questions": "आम सवाल", "Before you get in touch.": "संपर्क करने से पहले।", "When should I contact you?": "मुझे आपसे कब संपर्क करना चाहिए?", "As early as possible. The ideal time is once architectural drawings are available and before conduit work or wall chasing begins. We can also help with buildings that are already built.": "जितनी जल्दी हो सके। सबसे अच्छा समय तब है जब आर्किटेक्चरल ड्रॉइंग तैयार हों और कंड्यूट का काम या दीवार की कटाई शुरू न हुई हो। हम उन इमारतों में भी मदद कर सकते हैं जो पहले से बनी हुई हैं।", "Do I need an electrical design for a small house?": "क्या छोटे घर के लिए भी इलेक्ट्रिकल डिज़ाइन चाहिए?", "Every building benefits from a plan. The scope scales with the size and complexity of the project, so a small house needs a simpler package than a large one.": "हर इमारत को प्लान से फ़ायदा होता है। काम का दायरा प्रोजेक्ट के आकार और जटिलता के हिसाब से तय होता है, इसलिए छोटे घर के लिए बड़े घर से सरल पैकेज चाहिए।", "Do you also carry out the installation?": "क्या आप इंस्टॉलेशन भी करते हैं?", "Design, supervision and installation are separate services. We confirm which of them you want, and what each includes, before work starts.": "डिज़ाइन, सुपरविज़न और इंस्टॉलेशन अलग-अलग सेवाएँ हैं। काम शुरू होने से पहले हम तय कर लेते हैं कि आप कौन-सी चाहते हैं और उनमें क्या शामिल है।", "Do you work outside Satna?": "क्या आप सतना के बाहर भी काम करते हैं?", "We are starting in Satna, Madhya Pradesh. For projects elsewhere, send an enquiry and we will tell you what is possible.": "हम सतना, मध्य प्रदेश से शुरुआत कर रहे हैं। दूसरी जगह के प्रोजेक्ट के लिए पूछताछ भेजें, हम बताएँगे कि क्या संभव है।", "WATT YATRA / About": "WATT YATRA / हमारे बारे में", "Electrical engineering, planned properly.": "इलेक्ट्रिकल इंजीनियरिंग, सही तरीके से प्लान की हुई।", "We are not a wiring contractor that also draws plans. We are an electrical design, safety and consulting company that works alongside the people who design and build.": "हम सिर्फ़ वायरिंग करने वाले ठेकेदार नहीं हैं जो प्लान भी बना देते हैं। हम इलेक्ट्रिकल डिज़ाइन, सुरक्षा और कंसल्टिंग कंपनी हैं, जो डिज़ाइन और निर्माण करने वाले लोगों के साथ मिलकर काम करती है।", "Company": "कंपनी", "WATT YATRA provides professional electrical design, engineering, safety and consulting services. We are starting in Satna, Madhya Pradesh, and work with homeowners, architects, civil engineers, builders, interior designers and commercial and industrial clients.": "WATT YATRA प्रोफ़ेशनल इलेक्ट्रिकल डिज़ाइन, इंजीनियरिंग, सुरक्षा और कंसल्टिंग सेवाएँ देती है। हम सतना, मध्य प्रदेश से शुरुआत कर रहे हैं और घर-मालिकों, आर्किटेक्ट, सिविल इंजीनियर, बिल्डर, इंटीरियर डिज़ाइनर और व्यावसायिक व औद्योगिक ग्राहकों के साथ काम करते हैं।", "Our approach is simple: decide the electrical system on paper, record it in drawings and schedules, then check that what gets built matches what was planned.": "हमारा तरीका सीधा है: इलेक्ट्रिकल सिस्टम पहले कागज़ पर तय करें, ड्रॉइंग और शेड्यूल में दर्ज करें, फिर जाँचें कि जो बना वह प्लान के अनुसार है।", "Our vision": "हमारा विज़न", "Electrical planning as a standard part of construction.": "निर्माण का एक सामान्य हिस्सा बने इलेक्ट्रिकल प्लानिंग।", "To make professional electrical planning an essential part of every residential, commercial and industrial construction project.": "हर रिहायशी, व्यावसायिक और औद्योगिक निर्माण प्रोजेक्ट में प्रोफ़ेशनल इलेक्ट्रिकल प्लानिंग को ज़रूरी हिस्सा बनाना।", "Our mission": "हमारा मिशन", "Safe, efficient and future-ready infrastructure.": "सुरक्षित, कुशल और भविष्य के लिए तैयार इन्फ्रास्ट्रक्चर।", "To provide safe, efficient, technically sound, modern and future-ready electrical infrastructure through professional planning, design, consultancy, supervision and execution.": "प्रोफ़ेशनल प्लानिंग, डिज़ाइन, कंसल्टेंसी, सुपरविज़न और एक्ज़ीक्यूशन के ज़रिए सुरक्षित, कुशल, तकनीकी रूप से मज़बूत, आधुनिक और भविष्य के लिए तैयार इलेक्ट्रिकल इन्फ्रास्ट्रक्चर देना।", "Our philosophy": "हमारा दर्शन", "Beyond Wiring. Beyond Expectations.": "वायरिंग से आगे। उम्मीदों से आगे।", "Why it matters": "यह क्यों मायने रखता है", "Why professional electrical planning matters.": "प्रोफ़ेशनल इलेक्ट्रिकल प्लानिंग क्यों ज़रूरी है।", "Electrical systems stay inside walls for decades. Mistakes are cheap to fix on a drawing and expensive to fix in a finished building.": "इलेक्ट्रिकल सिस्टम दशकों तक दीवारों के अंदर रहते हैं। गलतियाँ ड्रॉइंग पर सुधारना सस्ता है और बनी-बनाई इमारत में सुधारना महँगा।", "Safety": "सुरक्षा", "Correct protection, cable sizing and earthing reduce the risk of shock and fire.": "सही प्रोटेक्शन, केबल साइज़ और अर्थिंग से करंट लगने और आग का खतरा घटता है।", "Efficiency": "कार्यक्षमता", "Right-sized circuits and well-planned lighting avoid waste and nuisance tripping.": "सही साइज़ के सर्किट और अच्छी लाइटिंग प्लानिंग से बर्बादी और बार-बार ट्रिप होने की परेशानी से बचाव होता है।", "Fewer changes later": "बाद में कम बदलाव", "Decisions made on paper avoid breaking walls and rework after finishes are done.": "कागज़ पर लिए गए फ़ैसलों से फ़िनिशिंग के बाद दीवारें तोड़ने और दोबारा काम करने से बचाव होता है।", "Room to grow": "आगे बढ़ने की गुंजाइश", "Spare capacity and conduit provisions make later additions simpler.": "अतिरिक्त क्षमता और कंड्यूट के प्रावधान से बाद में जोड़ना आसान हो जाता है।", "Our commitments": "हमारी प्रतिबद्धताएँ", "Safety, quality and modern technology.": "सुरक्षा, गुणवत्ता और आधुनिक तकनीक।", "Safety first": "सबसे पहले सुरक्षा", "Protection, earthing and testing are treated as design requirements, not optional extras.": "प्रोटेक्शन, अर्थिंग और टेस्टिंग को डिज़ाइन की ज़रूरत माना जाता है, वैकल्पिक अतिरिक्त चीज़ नहीं।", "Quality you can verify": "जाँची जा सकने वाली गुणवत्ता", "Drawings, schedules and material specifications give you something concrete to check the work against.": "ड्रॉइंग, शेड्यूल और मटेरियल स्पेसिफ़िकेशन आपको काम को परखने का ठोस आधार देते हैं।", "Modern, practical technology": "आधुनिक और व्यावहारिक तकनीक", "Energy-efficient lighting, smart controls and future-ready provisions, recommended where they genuinely suit the project.": "ऊर्जा-बचत वाली लाइटिंग, स्मार्ट कंट्रोल और भविष्य के लिए प्रावधान, वहीं सुझाए जाते हैं जहाँ वे प्रोजेक्ट के लिए सचमुच ठीक हों।", "The founder": "फ़ाउंडर", "Founder, WATT YATRA": "फ़ाउंडर, WATT YATRA", "Education": "शिक्षा", "B.Tech in Electrical Engineering": "B.Tech, इलेक्ट्रिकल इंजीनियरिंग", "Experience": "अनुभव", "4+ years": "4+ वर्ष", "Our work on paper": "कागज़ पर हमारा काम", "Drawings that go to site.": "ड्रॉइंग जो साइट तक जाती हैं।", "Every project is documented with layouts and circuit diagrams that a contractor can follow.": "हर प्रोजेक्ट लेआउट और सर्किट डायग्राम के साथ दस्तावेज़ किया जाता है, जिसे ठेकेदार सीधे अपना सकता है।", "Layout 2": "लेआउट 2", "Point wiring layout": "पॉइंट वायरिंग लेआउट", "Each switchboard shown with the lights and fans it controls.": "हर स्विचबोर्ड के साथ दिखाया गया है कि वह कौन-सी लाइट और पंखे चलाता है।", "Power wiring": "पावर वायरिंग", "3-phase wiring circuit diagram": "3-फेज़ वायरिंग सर्किट डायग्राम", "Colour-coded R, Y and B phase runs, earthing and inverter point.": "R, Y और B फेज़ की रंग-कोडित लाइनें, अर्थिंग और इनवर्टर पॉइंट।", "See all drawings": "सभी ड्रॉइंग देखें", "Planning a building? Talk to us before the wiring starts.": "इमारत प्लान कर रहे हैं? वायरिंग शुरू होने से पहले हमसे बात करें।", "WATT YATRA / Services": "WATT YATRA / सेवाएँ", "Six service areas, from design and safety audits to supervision, smart systems and maintenance. Jump to the one you need.": "डिज़ाइन और सेफ्टी ऑडिट से लेकर सुपरविज़न, स्मार्ट सिस्टम और मेंटेनेंस तक, छह सेवा क्षेत्र। अपनी ज़रूरत वाले पर जाएँ।", "A · Electrical Design": "A · इलेक्ट्रिकल डिज़ाइन", "B · Electrical Safety": "B · इलेक्ट्रिकल सेफ्टी", "C · Electrical Execution": "C · इलेक्ट्रिकल एक्ज़ीक्यूशन", "D · Smart Home": "D · स्मार्ट होम", "E · Commercial": "E · कमर्शियल", "F · Maintenance": "F · मेंटेनेंस", "How we can be involved": "हम कैसे जुड़ सकते हैं", "Design, supervision and installation are different services.": "डिज़ाइन, सुपरविज़न और इंस्टॉलेशन अलग-अलग सेवाएँ हैं।", "We keep them separate so you always know who is responsible for what.": "हम इन्हें अलग रखते हैं, ताकि आपको हमेशा पता रहे कि किसकी क्या ज़िम्मेदारी है।", "Design consultancy": "डिज़ाइन कंसल्टेंसी", "Drawings, calculations and schedules prepared before work starts. You can take the design to any contractor.": "काम शुरू होने से पहले तैयार की गई ड्रॉइंग, कैलकुलेशन और शेड्यूल। आप यह डिज़ाइन किसी भी ठेकेदार को दे सकते हैं।", "Supervision": "सुपरविज़न", "Site supervision": "साइट सुपरविज़न", "We check work and materials on site against the design and report what we find. The installing contractor remains responsible for the installation.": "हम डिज़ाइन के अनुसार साइट पर काम और सामग्री की जाँच करते हैं और जो मिलता है उसकी रिपोर्ट देते हैं। इंस्टॉलेशन की ज़िम्मेदारी इंस्टॉल करने वाले ठेकेदार की ही रहती है।", "Installation": "इंस्टॉलेशन", "Where agreed, our team carries out the electrical work. This is a separate scope from design and is confirmed in advance.": "जहाँ तय हो, हमारी टीम इलेक्ट्रिकल काम करती है। यह डिज़ाइन से अलग दायरा है और पहले से तय किया जाता है।", "Approvals, licences and contractor requirements vary by project and location. We confirm what applies to your project during the consultation.": "मंज़ूरी, लाइसेंस और ठेकेदार की शर्तें प्रोजेक्ट और जगह के हिसाब से अलग होती हैं। परामर्श के दौरान हम बताते हैं कि आपके प्रोजेक्ट पर क्या लागू होता है।", "Electrical Design & Planning": "इलेक्ट्रिकल डिज़ाइन और प्लानिंग", "Enquire about this service": "इस सेवा के बारे में पूछें", "Residential electrical layout": "रिहायशी इलेक्ट्रिकल लेआउट", "Commercial electrical layout": "व्यावसायिक इलेक्ट्रिकल लेआउट", "Industrial electrical planning": "औद्योगिक इलेक्ट्रिकल प्लानिंग", "Lighting layout": "लाइटिंग लेआउट", "Load calculation": "लोड कैलकुलेशन", "Single Line Diagram (SLD)": "Single Line Diagram (SLD)", "Distribution Board (DB) schedule": "डिस्ट्रीब्यूशन बोर्ड (DB) शेड्यूल", "Cable sizing and circuit planning": "केबल साइज़िंग और सर्किट प्लानिंग", "Earthing and protection planning": "अर्थिंग और प्रोटेक्शन प्लानिंग", "Electrical BOQ and material specifications": "इलेक्ट्रिकल BOQ और मटेरियल स्पेसिफ़िकेशन", "Electrical Safety & Audit": "इलेक्ट्रिकल सेफ्टी और ऑडिट", "Audit": "ऑडिट", "Electrical safety inspections": "इलेक्ट्रिकल सेफ्टी इंस्पेक्शन", "Earthing assessment": "अर्थिंग का आकलन", "MCB / RCCB / RCBO protection assessment": "MCB / RCCB / RCBO प्रोटेक्शन का आकलन", "Distribution board inspection": "डिस्ट्रीब्यूशन बोर्ड का इंस्पेक्शन", "Wiring and cable assessment": "वायरिंग और केबल का आकलन", "Electrical load assessment": "इलेक्ट्रिकल लोड का आकलन", "Safety improvement recommendations": "सुरक्षा सुधार के सुझाव", "Electrical Execution & Supervision": "इलेक्ट्रिकल एक्ज़ीक्यूशन और सुपरविज़न", "Residential electrical installation": "रिहायशी इलेक्ट्रिकल इंस्टॉलेशन", "Commercial electrical installation": "व्यावसायिक इलेक्ट्रिकल इंस्टॉलेशन", "Industrial electrical work": "औद्योगिक इलेक्ट्रिकल काम", "Quality inspection": "क्वालिटी इंस्पेक्शन", "Material quality verification": "मटेरियल की गुणवत्ता की जाँच", "Testing and commissioning coordination": "टेस्टिंग और कमीशनिंग में समन्वय", "Smart Home & Modern Electrical Solutions": "स्मार्ट होम और आधुनिक इलेक्ट्रिकल समाधान", "Smart lighting": "स्मार्ट लाइटिंग", "Smart switches": "स्मार्ट स्विच", "Home automation": "होम ऑटोमेशन", "Motion sensors": "मोशन सेंसर", "Energy-efficient lighting": "ऊर्जा-बचत वाली लाइटिंग", "Modern electrical systems": "आधुनिक इलेक्ट्रिकल सिस्टम", "Future-ready electrical infrastructure": "भविष्य के लिए तैयार इलेक्ट्रिकल इन्फ्रास्ट्रक्चर", "Commercial & Industrial Electrical Consulting": "कमर्शियल और इंडस्ट्रियल इलेक्ट्रिकल कंसल्टिंग", "Electrical infrastructure planning": "इलेक्ट्रिकल इन्फ्रास्ट्रक्चर प्लानिंग", "Load distribution": "लोड डिस्ट्रीब्यूशन", "Power distribution systems": "पावर डिस्ट्रीब्यूशन सिस्टम", "Electrical drawings": "इलेक्ट्रिकल ड्रॉइंग", "Industrial electrical consultancy": "इंडस्ट्रियल इलेक्ट्रिकल कंसल्टेंसी", "Project supervision": "प्रोजेक्ट सुपरविज़न", "Maintenance & AMC": "मेंटेनेंस और AMC", "Maintenance": "मेंटेनेंस", "Periodic electrical inspections": "समय-समय पर इलेक्ट्रिकल इंस्पेक्शन", "Preventive maintenance": "प्रिवेंटिव मेंटेनेंस", "Electrical troubleshooting": "इलेक्ट्रिकल खराबी ढूँढना और सुधारना", "Distribution board maintenance": "डिस्ट्रीब्यूशन बोर्ड का मेंटेनेंस", "Annual Maintenance Contracts": "वार्षिक मेंटेनेंस कॉन्ट्रैक्ट (AMC)", "Service questions": "सेवा से जुड़े सवाल", "Frequently asked.": "अक्सर पूछे जाने वाले सवाल।", "Can I take your design to another contractor?": "क्या मैं आपका डिज़ाइन किसी दूसरे ठेकेदार को दे सकता हूँ?", "Yes. Design consultancy produces drawings and schedules that any suitable contractor can work from.": "हाँ। डिज़ाइन कंसल्टेंसी में ऐसी ड्रॉइंग और शेड्यूल बनते हैं जिन पर कोई भी योग्य ठेकेदार काम कर सकता है।", "What is the difference between supervision and installation?": "सुपरविज़न और इंस्टॉलेशन में क्या फ़र्क है?", "Supervision means we inspect and report on someone else’s work against the design. Installation means we carry out the work ourselves. They are scoped and agreed separately.": "सुपरविज़न का मतलब है कि हम किसी और के किए काम को डिज़ाइन के अनुसार जाँचते हैं और रिपोर्ट देते हैं। इंस्टॉलेशन का मतलब है कि काम हम खुद करते हैं। दोनों अलग-अलग तय किए जाते हैं।", "Can you check an electrical system that is already installed?": "क्या आप पहले से लगे इलेक्ट्रिकल सिस्टम की जाँच कर सकते हैं?", "Yes. The Electrical Safety & Audit service assesses an existing installation and gives recommendations for improvement.": "हाँ। इलेक्ट्रिकल सेफ्टी और ऑडिट सेवा मौजूदा इंस्टॉलेशन का आकलन करती है और सुधार के सुझाव देती है।", "Do you offer ongoing maintenance?": "क्या आप लगातार मेंटेनेंस भी देते हैं?", "Yes, through periodic inspections and Annual Maintenance Contracts, with the scope agreed for each site.": "हाँ, समय-समय पर इंस्पेक्शन और वार्षिक मेंटेनेंस कॉन्ट्रैक्ट के ज़रिए, जिसका दायरा हर साइट के लिए तय होता है।", "Not sure which service you need? Start with a consultation.": "पक्का नहीं कि कौन-सी सेवा चाहिए? परामर्श से शुरुआत करें।", "Plan your entire electrical system professionally before a single wire is installed. One set of drawings and schedules for your builder, electrician and interior designer.": "एक भी तार लगने से पहले अपने पूरे इलेक्ट्रिकल सिस्टम को प्रोफ़ेशनल तरीके से प्लान करें। आपके बिल्डर, इलेक्ट्रीशियन और इंटीरियर डिज़ाइनर के लिए ड्रॉइंग और शेड्यूल का एक ही सेट।", "See design services": "डिज़ाइन सेवाएँ देखें", "What it is": "यह क्या है", "The electrical drawings your house is usually missing.": "इलेक्ट्रिकल ड्रॉइंग, जो आमतौर पर आपके घर में नहीं होतीं।", "The Blueprint is a complete electrical design package for a home. It is prepared from your architectural drawings and your requirements, before installation begins.": "ब्लूप्रिंट घर के लिए पूरा इलेक्ट्रिकल डिज़ाइन पैकेज है। यह आपकी आर्किटेक्चरल ड्रॉइंग और ज़रूरतों के आधार पर इंस्टॉलेशन शुरू होने से पहले तैयार किया जाता है।", "It answers questions that otherwise get settled on site: how many circuits, what protection, which cable, where the board goes, which loads need their own line and what to provide for the future.": "यह उन सवालों के जवाब देता है जो वरना साइट पर तय होते हैं: कितने सर्किट, कौन-सा प्रोटेक्शन, कौन-सा केबल, बोर्ड कहाँ लगेगा, किन लोड को अलग लाइन चाहिए और भविष्य के लिए क्या प्रावधान रखना है।", "The signature service": "मुख्य सेवा", "Draw it before you build it.": "बनाने से पहले इसे ड्रॉ करें।", "Every light, socket, circuit and board settled on paper first, so your builder works from drawings and not from guesswork.": "हर लाइट, सॉकेट, सर्किट और बोर्ड पहले कागज़ पर तय, ताकि आपका बिल्डर अंदाज़े से नहीं, ड्रॉइंग से काम करे।", "What the package may include": "पैकेज में क्या शामिल हो सकता है", "Twelve documents, one reference set.": "बारह दस्तावेज़, एक रेफ़रेंस सेट।", "The exact contents are agreed for each project.": "सही सामग्री हर प्रोजेक्ट के लिए तय की जाती है।", "Electrical layout": "इलेक्ट्रिकल लेआउट", "Positions of points, boards and routes on your floor plan.": "आपके फ़्लोर प्लान पर पॉइंट, बोर्ड और रूट की जगह।", "Fixtures, switching and circuits for every room.": "हर कमरे के लिए फ़िक्सचर, स्विचिंग और सर्किट।", "Sockets and dedicated points for appliances.": "सॉकेट और उपकरणों के लिए अलग पॉइंट।", "Connected and expected demand worked out room by room.": "हर कमरे के हिसाब से कनेक्टेड और अपेक्षित डिमांड।", "Circuit schedule": "सर्किट शेड्यूल", "Every circuit listed with its load, protection and cable.": "हर सर्किट अपने लोड, प्रोटेक्शन और केबल के साथ दर्ज।", "Single Line Diagram": "Single Line Diagram", "The whole system on one page, from supply to final circuit.": "पूरा सिस्टम एक पन्ने पर, सप्लाई से लेकर अंतिम सर्किट तक।", "DB schedule": "DB शेड्यूल", "What goes into each distribution board, way by way.": "हर डिस्ट्रीब्यूशन बोर्ड में क्या लगेगा, वे-दर-वे।", "Cable schedule": "केबल शेड्यूल", "Cable sizes and types matched to loads and routes.": "लोड और रूट के हिसाब से केबल का साइज़ और प्रकार।", "The earthing arrangement and protection approach.": "अर्थिंग की व्यवस्था और प्रोटेक्शन का तरीका।", "BOQ & material specifications": "BOQ और मटेरियल स्पेसिफ़िकेशन", "A material list your contractor can price against.": "सामग्री की सूची, जिस पर आपका ठेकेदार रेट दे सके।", "Electrical safety checklist": "इलेक्ट्रिकल सेफ्टी चेकलिस्ट", "Points to verify before the system is energised.": "सिस्टम चालू करने से पहले जाँचने के बिंदु।", "Final as-built drawings": "अंतिम as-built ड्रॉइंग", "Updated drawings after installation, where included in the agreed scope.": "इंस्टॉलेशन के बाद अपडेट की गई ड्रॉइंग, जहाँ तय दायरे में शामिल हो।", "Final as-built electrical drawings are included only where they are part of the agreed scope.": "अंतिम as-built इलेक्ट्रिकल ड्रॉइंग सिर्फ़ वहीं शामिल हैं जहाँ वे तय दायरे का हिस्सा हों।", "The process": "प्रक्रिया", "Seven steps from first call to final documents.": "पहली कॉल से अंतिम दस्तावेज़ तक सात कदम।", "The order matters: each step builds on the one before it.": "क्रम मायने रखता है: हर कदम पिछले कदम पर टिका है।", "Initial consultation": "शुरुआती परामर्श", "We discuss the project, the building type, timeline and what you expect from the electrical system.": "हम प्रोजेक्ट, इमारत का प्रकार, समय-सीमा और इलेक्ट्रिकल सिस्टम से आपकी उम्मीदों पर बात करते हैं।", "Architectural drawing review": "आर्किटेक्चरल ड्रॉइंग की समीक्षा", "We study your floor plans, sections and interior layouts to understand how the building will be used.": "हम आपके फ़्लोर प्लान, सेक्शन और इंटीरियर लेआउट देखते हैं, ताकि समझ सकें कि इमारत का उपयोग कैसे होगा।", "Client requirement discussion": "ग्राहक की ज़रूरतों पर चर्चा", "Appliances, lighting preferences, future additions, smart features and priorities are confirmed.": "उपकरण, लाइटिंग की पसंद, आगे के विस्तार, स्मार्ट सुविधाएँ और प्राथमिकताएँ तय की जाती हैं।", "Connected and expected load is worked out to size the supply, boards, circuits and protection.": "सप्लाई, बोर्ड, सर्किट और प्रोटेक्शन का साइज़ तय करने के लिए कनेक्टेड और अपेक्षित लोड निकाला जाता है।", "Electrical design and drawings": "इलेक्ट्रिकल डिज़ाइन और ड्रॉइंग", "Layouts, Single Line Diagram, schedules, earthing plan and BOQ are prepared.": "लेआउट, Single Line Diagram, शेड्यूल, अर्थिंग प्लान और BOQ तैयार किए जाते हैं।", "Client approval": "ग्राहक की मंज़ूरी", "You review the design with us and, where needed, your architect or builder. Changes are made before work starts.": "आप हमारे साथ और ज़रूरत हो तो अपने आर्किटेक्ट या बिल्डर के साथ डिज़ाइन देखते हैं। काम शुरू होने से पहले बदलाव कर लिए जाते हैं।", "Final documentation": "अंतिम दस्तावेज़ीकरण", "The approved drawings and schedules are issued as the reference for installation and future maintenance.": "मंज़ूर की गई ड्रॉइंग और शेड्यूल इंस्टॉलेशन और आगे के मेंटेनेंस के लिए रेफ़रेंस के रूप में जारी होते हैं।", "Getting started": "शुरुआत", "What we will ask you for.": "हम आपसे क्या माँगेंगे।", "Share what you have. If something is not ready yet, we will tell you what is still needed.": "जो आपके पास है, भेज दें। अगर कुछ तैयार नहीं है तो हम बताएँगे कि अभी क्या चाहिए।", "Architectural floor plans (PDF, image or CAD)": "आर्किटेक्चरल फ़्लोर प्लान (PDF, इमेज या CAD)", "Furniture and interior layout, if available": "फ़र्नीचर और इंटीरियर लेआउट, अगर उपलब्ध हो", "List of appliances you plan to use, including air conditioners, geysers and kitchen equipment": "आप जिन उपकरणों का उपयोग करने की योजना बना रहे हैं उनकी सूची, जिसमें AC, गीज़र और किचन के उपकरण शामिल हों", "Your preferences for lighting, switches and smart features": "लाइटिंग, स्विच और स्मार्ट सुविधाओं की आपकी पसंद", "Plans for future additions such as extra floors or rooms": "आगे के विस्तार की योजनाएँ, जैसे अतिरिक्त मंज़िलें या कमरे", "Construction stage and expected start date for electrical work": "निर्माण की स्थिति और इलेक्ट्रिकल काम शुरू होने की संभावित तारीख़", "Who it is for": "यह किसके लिए है", "Useful to everyone on the project.": "प्रोजेक्ट से जुड़े हर व्यक्ति के लिए उपयोगी।", "Know your system before it is built, and keep the documents for future repairs.": "बनने से पहले अपना सिस्टम जानें और आगे की मरम्मत के लिए दस्तावेज़ सँभालकर रखें।", "Architects & designers": "आर्किटेक्ट और डिज़ाइनर", "Electrical input that fits your drawings and interior plans.": "इलेक्ट्रिकल इनपुट, जो आपकी ड्रॉइंग और इंटीरियर प्लान से मेल खाता है।", "Builders & contractors": "बिल्डर और ठेकेदार", "A clear basis for pricing and executing the electrical work.": "इलेक्ट्रिकल काम का रेट देने और उसे करने का साफ़ आधार।", "Blueprint questions": "ब्लूप्रिंट से जुड़े सवाल", "How long does the Blueprint take?": "ब्लूप्रिंट में कितना समय लगता है?", "It depends on the size and complexity of the building and how quickly decisions are made. We confirm a timeline after reviewing your drawings.": "यह इमारत के आकार और जटिलता और फ़ैसले कितनी जल्दी होते हैं, इस पर निर्भर करता है। आपकी ड्रॉइंग देखने के बाद हम समय-सीमा बताते हैं।", "Is the Blueprint only for new houses?": "क्या ब्लूप्रिंट सिर्फ़ नए घरों के लिए है?", "It is most useful before construction, but it can also be prepared for a major renovation.": "यह निर्माण से पहले सबसे ज़्यादा उपयोगी है, लेकिन बड़े रेनोवेशन के लिए भी तैयार किया जा सकता है।", "Will my electrician be able to use the drawings?": "क्या मेरा इलेक्ट्रीशियन इन ड्रॉइंग का उपयोग कर पाएगा?", "That is the purpose. The drawings, schedules and BOQ are prepared so that a contractor can price and install from them.": "यही इसका उद्देश्य है। ड्रॉइंग, शेड्यूल और BOQ इस तरह तैयार किए जाते हैं कि ठेकेदार उन्हीं से रेट दे सके और इंस्टॉल कर सके।", "What if my plans change?": "अगर मेरे प्लान बदल जाएँ तो?", "Tell us early. Changes are easiest before the design is approved, and we can revise drawings within the agreed scope.": "हमें जल्दी बताएँ। डिज़ाइन मंज़ूर होने से पहले बदलाव सबसे आसान होते हैं, और हम तय दायरे में ड्रॉइंग बदल सकते हैं।", "Plan your electrical system before construction begins.": "निर्माण शुरू होने से पहले अपने इलेक्ट्रिकल सिस्टम को प्लान करें।", "WATT YATRA / Projects": "WATT YATRA / प्रोजेक्ट्स", "Our portfolio will be published here as projects are completed. The layouts below are illustrative samples that show the kind of drawings we prepare.": "हमारा पोर्टफ़ोलियो प्रोजेक्ट पूरे होने के साथ यहाँ प्रकाशित होगा। नीचे दिए गए लेआउट उदाहरण हैं, जो दिखाते हैं कि हम किस तरह की ड्रॉइंग तैयार करते हैं।", "Residential, commercial, industrial": "रिहायशी, व्यावसायिक, औद्योगिक", "Every building starts with a plan.": "हर इमारत एक प्लान से शुरू होती है।", "Our portfolio will fill up with real work as projects are completed. Until then, these sample layouts show the kind of drawings we prepare.": "प्रोजेक्ट पूरे होने के साथ हमारा पोर्टफ़ोलियो असली काम से भरेगा। तब तक ये नमूना लेआउट दिखाते हैं कि हम किस तरह की ड्रॉइंग तैयार करते हैं।", "Start your project": "अपना प्रोजेक्ट शुरू करें", "Drawings we prepare": "हमारी तैयार की गई ड्रॉइंग", "Point wiring and power wiring drawings.": "पॉइंट वायरिंग और पावर वायरिंग ड्रॉइंग।", "Examples of the electrical drawings WATT YATRA produces. Tap a drawing to view it larger.": "WATT YATRA जो इलेक्ट्रिकल ड्रॉइंग बनाती है उनके उदाहरण। बड़ी देखने के लिए किसी ड्रॉइंग पर टैप करें।", "Layout 1": "लेआउट 1", "Lights, fans, AC points and switchboards, numbered room by room.": "लाइटें, पंखे, AC पॉइंट और स्विचबोर्ड, कमरे-दर-कमरे नंबर के साथ।", "All": "सभी", "Residential": "रिहायशी", "Commercial": "व्यावसायिक", "Industrial": "औद्योगिक", "Smart Home": "स्मार्ट होम", "Sample": "नमूना", "Sample layout placeholder": "नमूना लेआउट प्लेसहोल्डर", "Residential: 3-bedroom house layout": "रिहायशी: 3 बेडरूम वाले घर का लेआउट", "Typical scope: lighting layout, power layout, DB schedule.": "सामान्य दायरा: लाइटिंग लेआउट, पावर लेआउट, DB शेड्यूल।", "Commercial: Small office layout": "व्यावसायिक: छोटे ऑफिस का लेआउट", "Typical scope: power distribution, lighting layout, load calculation.": "सामान्य दायरा: पावर डिस्ट्रीब्यूशन, लाइटिंग लेआउट, लोड कैलकुलेशन।", "Industrial: Workshop and production bay": "औद्योगिक: वर्कशॉप और प्रोडक्शन बे", "Typical scope: power distribution, panel planning, SLD.": "सामान्य दायरा: पावर डिस्ट्रीब्यूशन, पैनल प्लानिंग, SLD।", "Sensor": "सेंसर", "Smart Home: 2-bedroom smart home": "स्मार्ट होम: 2 बेडरूम वाला स्मार्ट घर", "Typical scope: smart lighting, sensors, switch planning.": "सामान्य दायरा: स्मार्ट लाइटिंग, सेंसर, स्विच प्लानिंग।", "Residential: Renovation: points and circuits": "रिहायशी: रेनोवेशन, पॉइंट और सर्किट", "Typical scope: circuit review, new layout, protection upgrade.": "सामान्य दायरा: सर्किट की समीक्षा, नया लेआउट, प्रोटेक्शन अपग्रेड।", "Commercial: Showroom and storage": "व्यावसायिक: शोरूम और स्टोरेज", "Typical scope: lighting design, DB schedule, cable schedule.": "सामान्य दायरा: लाइटिंग डिज़ाइन, DB शेड्यूल, केबल शेड्यूल।", "Industrial: Warehouse and dispatch": "औद्योगिक: वेयरहाउस और डिस्पैच", "Typical scope: load distribution, lighting, earthing plan.": "सामान्य दायरा: लोड डिस्ट्रीब्यूशन, लाइटिंग, अर्थिंग प्लान।", "Smart Home: Automation-ready apartment": "स्मार्ट होम: ऑटोमेशन के लिए तैयार अपार्टमेंट", "Typical scope: conduit provisions, controls, lighting scenes.": "सामान्य दायरा: कंड्यूट के प्रावधान, कंट्रोल, लाइटिंग सीन।", "These are sample layout placeholders, not completed projects. Real project details, photographs and drawings will be added with the client’s permission.": "ये नमूना लेआउट प्लेसहोल्डर हैं, पूरे हो चुके प्रोजेक्ट नहीं। असली प्रोजेक्ट की जानकारी, फ़ोटो और ड्रॉइंग ग्राहक की अनुमति से जोड़ी जाएँगी।", "Have a project in mind? Let us plan it with you.": "कोई प्रोजेक्ट मन में है? आइए साथ मिलकर प्लान करें।", "WATT YATRA / Knowledge Centre": "WATT YATRA / नॉलेज सेंटर", "Plain-language guides on electrical planning, protection and safety for homeowners, builders and designers.": "घर-मालिकों, बिल्डरों और डिज़ाइनरों के लिए इलेक्ट्रिकल प्लानिंग, प्रोटेक्शन और सुरक्षा पर सरल भाषा में गाइड।", "Home electrical load estimator": "घर का इलेक्ट्रिकल लोड अनुमान", "Pick the appliances you plan to use. You will see a rough idea of the connected load, the current and the circuits to plan.": "अपने उपकरण चुनें। आपको कनेक्टेड लोड, करंट और प्लान किए जाने वाले सर्किट का एक मोटा अंदाज़ा मिलेगा।", "Start from a typical home, then adjust.": "किसी सामान्य घर से शुरू करें, फिर बदलाव करें।", "1 BHK": "1 BHK", "2 BHK": "2 BHK", "3 BHK": "3 BHK", "Clear all": "सब हटाएँ", "LED light point": "LED लाइट पॉइंट", "Ceiling fan": "सीलिंग फैन", "Television": "टीवी", "Refrigerator": "रेफ्रिजरेटर", "Washing machine": "वॉशिंग मशीन", "Water purifier (RO)": "वॉटर प्यूरीफ़ायर (RO)", "Mixer grinder": "मिक्सर ग्राइंडर", "Microwave oven": "माइक्रोवेव ओवन", "Induction cooktop": "इंडक्शन कुकटॉप", "Water heater (geyser)": "वॉटर हीटर (गीज़र)", "Air conditioner (1.5 ton)": "एयर कंडीशनर (1.5 टन)", "Water pump (1 HP)": "वॉटर पंप (1 HP)", "Ratings shown are typical. Check your appliance labels for the exact values.": "दिखाई गई रेटिंग सामान्य हैं। सही मान के लिए अपने उपकरण का लेबल देखें।", "Your estimate": "आपका अनुमान", "Total connected load": "कुल कनेक्टेड लोड", "Assumed demand factor": "माना गया डिमांड फ़ैक्टर", "Not every appliance runs at the same time. This is an assumption you can change, not a rule.": "सारे उपकरण एक साथ नहीं चलते। यह एक अनुमान है जिसे आप बदल सकते हैं, कोई नियम नहीं।", "Indicative maximum demand": "अनुमानित अधिकतम डिमांड", "Approximate current": "अनुमानित करंट", "Maximum demand with 25% spare for the future": "भविष्य के लिए 25% अतिरिक्त के साथ अधिकतम डिमांड", "Plan dedicated circuits for": "इनके लिए अलग सर्किट प्लान करें", "At this level, ask your electricity company whether a single-phase or three-phase connection is needed.": "इस स्तर पर अपनी बिजली कंपनी से पूछें कि सिंगल-फेज़ या थ्री-फेज़ कनेक्शन चाहिए या नहीं।", "Estimated for a 230 V single-phase supply with a power factor of 0.9.": "230 V सिंगल-फेज़ सप्लाई और 0.9 पावर फ़ैक्टर के लिए अनुमानित।", "Get exact figures with a Blueprint": "ब्लूप्रिंट से सही आँकड़े पाएँ", "This is a rough planning estimate based on typical ratings and an assumed demand factor. It is not an electrical design. The Complete Home Electrical Blueprint includes a proper room-by-room load calculation.": "यह सामान्य रेटिंग और माने गए डिमांड फ़ैक्टर पर आधारित मोटा प्लानिंग अनुमान है। यह इलेक्ट्रिकल डिज़ाइन नहीं है। कंप्लीट होम इलेक्ट्रिकल ब्लूप्रिंट में कमरे-दर-कमरे सही लोड कैलकुलेशन शामिल है।", "Planning": "प्लानिंग", "Why does every house need an electrical layout?": "हर घर को इलेक्ट्रिकल लेआउट क्यों चाहिए?", "An electrical layout is a drawing that fixes where every light, socket, switch, circuit and distribution board goes before the walls are finished. Without it, positions are decided on site, one room at a time, and the gaps show up after plastering and interior work.": "इलेक्ट्रिकल लेआउट एक ड्रॉइंग है जो दीवारें पूरी होने से पहले तय करती है कि हर लाइट, सॉकेट, स्विच, सर्किट और डिस्ट्रीब्यूशन बोर्ड कहाँ लगेगा। इसके बिना जगहें साइट पर, एक-एक कमरे में तय होती हैं, और कमियाँ प्लास्टर और इंटीरियर के काम के बाद दिखती हैं।", "Points are matched to furniture, appliances and how each room will actually be used.": "पॉइंट फ़र्नीचर, उपकरणों और कमरे के असली उपयोग के हिसाब से तय होते हैं।", "Heavy appliances such as air conditioners, geysers and kitchen equipment get their own planned circuits.": "AC, गीज़र और किचन के उपकरण जैसे भारी उपकरणों को अपने अलग प्लान किए हुए सर्किट मिलते हैं।", "The distribution board location and spare ways are decided early.": "डिस्ट्रीब्यूशन बोर्ड की जगह और खाली वे पहले से तय होते हैं।", "Conduit routes can include provisions for future loads.": "कंड्यूट रूट में भविष्य के लोड के लिए प्रावधान शामिल हो सकते हैं।", "Your builder, electrician and interior designer work from the same drawing.": "आपका बिल्डर, इलेक्ट्रीशियन और इंटीरियर डिज़ाइनर एक ही ड्रॉइंग से काम करते हैं।", "Discuss your project with us": "अपने प्रोजेक्ट पर हमसे बात करें", "MCB vs RCCB vs RCBO": "MCB बनाम RCCB बनाम RCBO", "These three devices sit side by side in a distribution board and are often confused. Each protects against something different.": "ये तीनों डिवाइस डिस्ट्रीब्यूशन बोर्ड में साथ-साथ लगते हैं और अक्सर इन्हें लेकर भ्रम होता है। हर एक अलग चीज़ से बचाता है।", "MCB (miniature circuit breaker): protects a circuit and its cable against overload and short circuit. It does not detect earth leakage.": "MCB (मिनिएचर सर्किट ब्रेकर): सर्किट और उसके केबल को ओवरलोड और शॉर्ट सर्किट से बचाता है। यह अर्थ लीकेज का पता नहीं लगाता।", "RCCB (residual current circuit breaker): detects leakage current to earth and trips to reduce the risk of electric shock. It does not protect against overload or short circuit, so it needs an MCB or fuse in the circuit.": "RCCB (रेज़िडुअल करंट सर्किट ब्रेकर): अर्थ में लीकेज करंट का पता लगाकर ट्रिप होता है, जिससे करंट लगने का खतरा घटता है। यह ओवरलोड या शॉर्ट सर्किट से नहीं बचाता, इसलिए सर्किट में MCB या फ़्यूज़ चाहिए।", "RCBO: combines both functions in one device for a single circuit, so it responds to overload, short circuit and earth leakage.": "RCBO: एक सर्किट के लिए दोनों काम एक डिवाइस में जोड़ता है, इसलिए यह ओवरलोड, शॉर्ट सर्किट और अर्थ लीकेज, तीनों पर काम करता है।", "The right arrangement depends on the circuits, loads and layout of the building, and is decided during design.": "सही व्यवस्था इमारत के सर्किट, लोड और लेआउट पर निर्भर करती है, और डिज़ाइन के दौरान तय की जाती है।", "Why proper earthing is important": "सही अर्थिंग क्यों ज़रूरी है", "Earthing connects the exposed metal parts of an electrical system to the ground through a low-resistance path. If a fault energises a metal body, current has a safe path to flow and the protective device can trip quickly.": "अर्थिंग इलेक्ट्रिकल सिस्टम के खुले धातु वाले हिस्सों को कम प्रतिरोध वाले रास्ते से ज़मीन से जोड़ती है। अगर किसी खराबी से धातु की बॉडी में करंट आ जाए, तो करंट को बहने का सुरक्षित रास्ता मिलता है और प्रोटेक्टिव डिवाइस जल्दी ट्रिप कर सकता है।", "It reduces the risk of shock from an appliance or equipment with a fault.": "यह खराबी वाले उपकरण से करंट लगने का खतरा घटाती है।", "It lets breakers and residual current devices operate as designed.": "यह ब्रेकर और रेज़िडुअल करंट डिवाइस को डिज़ाइन के अनुसार काम करने देती है।", "It helps protect sensitive electronic equipment.": "यह संवेदनशील इलेक्ट्रॉनिक उपकरणों की सुरक्षा में मदद करती है।", "It needs a suitable earth electrode, correct conductors, secure joints and periodic testing, because soil conditions and corrosion change over time.": "इसके लिए सही अर्थ इलेक्ट्रोड, सही कंडक्टर, मज़बूत जोड़ और समय-समय पर टेस्टिंग चाहिए, क्योंकि मिट्टी की स्थिति और जंग समय के साथ बदलते हैं।", "It should be planned as part of the design, not added after installation.": "इसे डिज़ाइन के हिस्से के रूप में प्लान किया जाना चाहिए, इंस्टॉलेशन के बाद नहीं जोड़ा जाना चाहिए।", "How to calculate electrical load": "इलेक्ट्रिकल लोड की गणना कैसे करें", "Load calculation estimates how much electrical demand a building will place on its supply, so that the supply, boards, cables and protective devices can be sized correctly.": "लोड कैलकुलेशन अंदाज़ा लगाती है कि किसी इमारत की सप्लाई पर कितनी बिजली की माँग आएगी, ताकि सप्लाई, बोर्ड, केबल और प्रोटेक्टिव डिवाइस का साइज़ सही तय हो सके।", "List every load: lighting, fans, sockets, air conditioners, geysers, kitchen and laundry appliances, pumps and any planned additions.": "हर लोड की सूची बनाएँ: लाइटिंग, पंखे, सॉकेट, AC, गीज़र, किचन और लॉन्ड्री के उपकरण, पंप और आगे जोड़े जाने वाले उपकरण।", "Note the rating of each in watts. Connected load is the total of these ratings.": "हर एक की रेटिंग वाट में लिखें। कनेक्टेड लोड इन रेटिंग का कुल जोड़ है।", "Not every load runs at the same time, so a diversity or demand factor is applied to estimate maximum demand. Suitable factors depend on the building type and the applicable standards.": "सारे लोड एक साथ नहीं चलते, इसलिए अधिकतम डिमांड का अंदाज़ा लगाने के लिए डाइवर्सिटी या डिमांड फ़ैक्टर लगाया जाता है। सही फ़ैक्टर इमारत के प्रकार और लागू मानकों पर निर्भर करते हैं।", "For a single-phase supply, current is power divided by voltage and power factor. Three-phase supplies use a different formula.": "सिंगल-फेज़ सप्लाई के लिए करंट, पावर को वोल्टेज और पावर फ़ैक्टर से भाग देने पर मिलता है। थ्री-फेज़ सप्लाई का सूत्र अलग होता है।", "Allow for future loads, then choose the supply arrangement and main protection.": "भविष्य के लोड के लिए गुंजाइश रखें, फिर सप्लाई की व्यवस्था और मुख्य प्रोटेक्शन चुनें।", "Why cable sizing matters": "केबल का साइज़ क्यों मायने रखता है", "A cable that is too small for its load heats up, wastes energy and can become a fire risk. A cable far larger than needed adds cost with no benefit.": "अपने लोड के लिए बहुत छोटा केबल गर्म होता है, ऊर्जा बर्बाद करता है और आग का खतरा बन सकता है। ज़रूरत से बहुत बड़ा केबल बिना फ़ायदे के खर्च बढ़ाता है।", "Current carrying capacity: the cable must carry the load current continuously without overheating.": "करंट वहन क्षमता: केबल को लोड करंट बिना ज़्यादा गर्म हुए लगातार वहन करना चाहिए।", "Voltage drop: long runs need larger conductors so that equipment receives adequate voltage.": "वोल्टेज ड्रॉप: लंबी दूरी के लिए बड़े कंडक्टर चाहिए, ताकि उपकरण को पर्याप्त वोल्टेज मिले।", "Installation method and grouping: cables in conduit, bunched together or in warm locations carry less current.": "इंस्टॉलेशन का तरीका और ग्रुपिंग: कंड्यूट में, एक साथ बँधे हुए या गर्म जगहों पर लगे केबल कम करंट वहन करते हैं।", "Short circuit withstand: the cable must tolerate fault current until the protective device operates.": "शॉर्ट सर्किट सहन क्षमता: प्रोटेक्टिव डिवाइस के काम करने तक केबल को फ़ॉल्ट करंट सहना चाहिए।", "The breaker rating, cable size and load should be chosen together as one set.": "ब्रेकर की रेटिंग, केबल का साइज़ और लोड, तीनों को एक साथ चुनना चाहिए।", "Drawings": "ड्रॉइंग", "What is a Single Line Diagram (SLD)?": "Single Line Diagram (SLD) क्या है?", "A Single Line Diagram shows an entire electrical system on one page using single lines and standard symbols, from the incoming supply through meters, main switches and distribution boards to the final circuits.": "Single Line Diagram पूरे इलेक्ट्रिकल सिस्टम को एक पन्ने पर सिंगल लाइन और मानक चिह्नों से दिखाता है, आने वाली सप्लाई से मीटर, मुख्य स्विच और डिस्ट्रीब्यूशन बोर्ड होते हुए अंतिम सर्किट तक।", "It records the ratings of the incoming supply, main switches, busbars and protective devices.": "इसमें आने वाली सप्लाई, मुख्य स्विच, बसबार और प्रोटेक्टिव डिवाइस की रेटिंग दर्ज होती है।", "It shows how loads are grouped across distribution boards and phases.": "यह दिखाता है कि लोड डिस्ट्रीब्यूशन बोर्ड और फेज़ में कैसे बाँटे गए हैं।", "It helps contractors, inspectors and maintenance teams understand the system quickly.": "यह ठेकेदारों, इंस्पेक्टरों और मेंटेनेंस टीम को सिस्टम जल्दी समझने में मदद करता है।", "It is the base document for fault finding, expansion and future audits.": "यह खराबी ढूँढने, विस्तार और आगे के ऑडिट के लिए आधार दस्तावेज़ है।", "Construction": "निर्माण", "Common electrical mistakes during house construction": "घर बनाते समय इलेक्ट्रिकल की आम गलतियाँ", "Most electrical problems in new houses trace back to decisions that were never made at the planning stage.": "नए घरों की ज़्यादातर इलेक्ट्रिकल समस्याएँ उन फ़ैसलों से जुड़ी होती हैं जो प्लानिंग के समय कभी लिए ही नहीं गए।", "Starting conduit work without a layout.": "लेआउट के बिना कंड्यूट का काम शुरू करना।", "Using one cable size and one breaker rating everywhere.": "हर जगह एक ही केबल साइज़ और एक ही ब्रेकर रेटिंग इस्तेमाल करना।", "Sharing one circuit between several heavy appliances.": "कई भारी उपकरणों के बीच एक ही सर्किट बाँटना।", "Providing too few sockets, then relying on extension boards.": "बहुत कम सॉकेट देना, फिर एक्सटेंशन बोर्ड पर निर्भर रहना।", "Skipping earthing checks or using a poor earth connection.": "अर्थिंग की जाँच छोड़ देना या खराब अर्थ कनेक्शन इस्तेमाल करना।", "Leaving out RCCB or RCBO protection where it is needed.": "जहाँ ज़रूरत हो वहाँ RCCB या RCBO प्रोटेक्शन छोड़ देना।", "Placing the distribution board in an inconvenient spot with no spare ways.": "डिस्ट्रीब्यूशन बोर्ड को असुविधाजनक जगह पर लगाना और खाली वे न रखना।", "Keeping no drawings or records, so later repairs become guesswork.": "कोई ड्रॉइंग या रिकॉर्ड न रखना, जिससे आगे की मरम्मत अंदाज़े पर टिक जाती है।", "How to plan electrical points before interior work": "इंटीरियर के काम से पहले इलेक्ट्रिकल पॉइंट कैसे प्लान करें", "Electrical points are cheapest to change on paper. Once furniture and finishes are fixed, moving them means breaking walls.": "इलेक्ट्रिकल पॉइंट कागज़ पर बदलना सबसे सस्ता होता है। फ़र्नीचर और फ़िनिशिंग तय हो जाने के बाद उन्हें हटाने का मतलब दीवारें तोड़ना है।", "Get the furniture layout for every room before conduit work starts.": "कंड्यूट का काम शुरू होने से पहले हर कमरे का फ़र्नीचर लेआउट ले लें।", "Mark bed, sofa, TV, study and dining positions, and place sockets and switches to suit them.": "बेड, सोफ़ा, टीवी, स्टडी और डाइनिंग की जगहें चिह्नित करें, और सॉकेट व स्विच उसी के अनुसार लगाएँ।", "Decide kitchen appliance positions and heights, including chimney, hob, refrigerator and microwave.": "किचन के उपकरणों की जगह और ऊँचाई तय करें, जिनमें चिमनी, हॉब, रेफ्रिजरेटर और माइक्रोवेव शामिल हैं।", "Plan lighting in layers (general, task and accent) with switching that matches how the room is used.": "लाइटिंग को परतों में प्लान करें (सामान्य, टास्क और एक्सेंट), और स्विचिंग ऐसी रखें जो कमरे के उपयोग से मेल खाए।", "Provide points for air conditioners, geysers, water purifiers and other fixed appliances.": "AC, गीज़र, वॉटर प्यूरीफ़ायर और दूसरे स्थायी उपकरणों के लिए पॉइंट रखें।", "Add data, TV and spare conduits for future needs.": "भविष्य की ज़रूरतों के लिए डेटा, टीवी और अतिरिक्त कंड्यूट जोड़ें।", "Confirm switch and socket heights with your interior designer.": "स्विच और सॉकेट की ऊँचाई अपने इंटीरियर डिज़ाइनर से पक्की कर लें।", "These articles are general information. Ratings, factors and requirements depend on the building and the applicable standards, and are confirmed in a project-specific design.": "ये लेख सामान्य जानकारी हैं। रेटिंग, फ़ैक्टर और ज़रूरतें इमारत और लागू मानकों पर निर्भर करती हैं और प्रोजेक्ट के अनुसार डिज़ाइन में तय की जाती हैं।", "Have a question these guides do not answer?": "कोई सवाल है जिसका जवाब इन गाइड में नहीं है?", "WATT YATRA / Contact": "WATT YATRA / संपर्क", "Talk to us before the wiring starts.": "वायरिंग शुरू होने से पहले हमसे बात करें।", "Tell us about your project. The earlier we are involved, the more we can plan for.": "हमें अपने प्रोजेक्ट के बारे में बताएँ। हम जितनी जल्दी जुड़ें, उतना ज़्यादा प्लान कर सकते हैं।", "Name": "नाम", "Phone number": "फ़ोन नंबर", "Email": "ईमेल", "Project location": "प्रोजेक्ट की जगह", "Project type": "प्रोजेक्ट का प्रकार", "Select a project type": "प्रोजेक्ट का प्रकार चुनें", "New house construction": "नए घर का निर्माण", "Home renovation": "घर का रेनोवेशन", "Commercial building": "व्यावसायिक इमारत", "Hotel, hospital, school or office": "होटल, अस्पताल, स्कूल या ऑफिस", "Industrial facility": "औद्योगिक इकाई", "Smart home upgrade": "स्मार्ट होम अपग्रेड", "Existing building: safety check": "मौजूदा इमारत: सुरक्षा जाँच", "Maintenance or AMC": "मेंटेनेंस या AMC", "Other": "अन्य", "Services you are interested in": "आप किन सेवाओं में रुचि रखते हैं", "Optional. Select all that apply.": "वैकल्पिक। जितनी चाहें चुनें।", "Message": "संदेश", "Review my enquiry": "मेरी पूछताछ देखें", "Your enquiry is ready": "आपकी पूछताछ तैयार है", "Copy enquiry": "पूछताछ कॉपी करें", "Send on WhatsApp": "WhatsApp पर भेजें", "Edit enquiry": "पूछताछ बदलें", "Phone": "फ़ोन", "WhatsApp": "WhatsApp", "Start a WhatsApp enquiry": "WhatsApp पर पूछताछ शुरू करें", "Business address": "कार्यालय का पता", "Satna, Madhya Pradesh, India": "सतना, मध्य प्रदेश, भारत", "View on the map": "नक्शे पर देखें", "Business hours": "कार्य समय", "Monday to Saturday": "सोमवार से शनिवार", "10:00 AM to 7:00 PM": "सुबह 10:00 से शाम 7:00 बजे तक", "We are starting in Satna. If your project is elsewhere, send an enquiry and we will tell you what is possible.": "हम सतना से शुरुआत कर रहे हैं। अगर आपका प्रोजेक्ट कहीं और है, तो पूछताछ भेजें और हम बताएँगे कि क्या संभव है।", "Before you send an enquiry.": "पूछताछ भेजने से पहले।", "What should I include in my enquiry?": "मुझे अपनी पूछताछ में क्या लिखना चाहिए?", "The type of building, its location and approximate size, the construction stage, and the help you are looking for. Floor plans are useful if you have them.": "इमारत का प्रकार, उसकी जगह और मोटा आकार, निर्माण की स्थिति, और आपको किस मदद की ज़रूरत है। फ़्लोर प्लान हों तो काम आएँगे।", "Is the consultation free?": "क्या परामर्श मुफ़्त है?", "Your first call with us is free. If we need to visit your site, the site visit is charged. We confirm the charges with you before we visit.": "हमारे साथ आपकी पहली कॉल मुफ़्त है। अगर हमें आपकी साइट पर आना पड़ा, तो साइट विज़िट के पैसे लगेंगे। विज़िट से पहले हम आपको चार्जेस बता देंगे।", "What happens after I send an enquiry?": "पूछताछ भेजने के बाद क्या होता है?", "We review the details and contact you to discuss the project and the next steps.": "हम जानकारी देखते हैं और प्रोजेक्ट व अगले कदमों पर बात करने के लिए आपसे संपर्क करते हैं।", "Professional electrical design, safety and consulting. Beyond Wiring. Beyond Expectations.": "प्रोफ़ेशनल इलेक्ट्रिकल डिज़ाइन, सुरक्षा और कंसल्टिंग। वायरिंग से आगे। उम्मीदों से आगे।", "Explore": "देखें", "Mon to Sat, 10:00 AM to 7:00 PM": "सोम से शनि, सुबह 10:00 से शाम 7:00 बजे तक", "© 2026 WATT YATRA. All rights reserved.": "© 2026 WATT YATRA. सर्वाधिकार सुरक्षित।", "Close": "बंद करें", "WhatsApp enquiry": "WhatsApp पर पूछताछ", "WATT YATRA, home": "WATT YATRA, होम", "Primary": "मुख्य नेविगेशन", "Open menu": "मेनू खोलें", "Illustrative single line diagram showing incoming supply, meter, main switch, RCCB, busbar and four outgoing circuits": "आने वाली सप्लाई, मीटर, मुख्य स्विच, RCCB, बसबार और चार आउटगोइंग सर्किट दिखाने वाला उदाहरण Single Line Diagram", "Illustrative electrical layout, sample only": "उदाहरण इलेक्ट्रिकल लेआउट, सिर्फ़ नमूना", "Portrait of Anuj Singh Dikhit, founder of WATT YATRA": "WATT YATRA के फ़ाउंडर Anuj Singh Dikhit की तस्वीर", "View larger: Point wiring layout": "बड़ा देखें: पॉइंट वायरिंग लेआउट", "Floor plan with numbered lights, fans, AC points and switchboards, and an open area, with dashed lines linking each point to its switchboard": "नंबर वाली लाइटों, पंखों, AC पॉइंट और स्विचबोर्ड वाला फ़्लोर प्लान, जिसमें खुली जगह है और बिंदीदार रेखाएँ हर पॉइंट को उसके स्विचबोर्ड से जोड़ती हैं", "View larger: 3-phase wiring circuit diagram": "बड़ा देखें: 3-फेज़ वायरिंग सर्किट डायग्राम", "Floor plan with colour-coded 3-phase wiring from the distribution board, with a colour coding list for R, Y and B phases, earthing and inverter point": "डिस्ट्रीब्यूशन बोर्ड से रंग-कोडित 3-फेज़ वायरिंग वाला फ़्लोर प्लान, जिसमें R, Y और B फेज़, अर्थिंग और इनवर्टर पॉइंट के लिए रंग-कोड सूची है", "Service categories": "सेवा की श्रेणियाँ", "Floor plan showing numbered light points, ceiling fans, AC points and switchboards in rooms G1 to G8, with dashed lines showing which switchboard controls each point": "कमरों G1 से G8 में नंबर वाली लाइट पॉइंट, सीलिंग फैन, AC पॉइंट और स्विचबोर्ड दिखाने वाला फ़्लोर प्लान, जिसमें बिंदीदार रेखाएँ दिखाती हैं कि हर पॉइंट को कौन-सा स्विचबोर्ड चलाता है", "Filter by category": "श्रेणी के अनुसार छाँटें", "Decrease": "घटाएँ", "Increase": "बढ़ाएँ", "Project enquiry": "प्रोजेक्ट पूछताछ", "10-digit mobile number": "10 अंकों का मोबाइल नंबर", "Area and city": "इलाका और शहर", "Tell us about the building, its size, the stage of construction and anything you are worried about.": "हमें इमारत, उसके आकार, निर्माण की स्थिति और जो भी चिंता है उसके बारे में बताएँ।", "Contact details": "संपर्क विवरण", "Drawing viewer": "ड्रॉइंग व्यूअर", "Please enter your name.": "कृपया अपना नाम लिखें।", "Enter a 10-digit Indian mobile number.": "10 अंकों का भारतीय मोबाइल नंबर लिखें।", "Enter a valid email address, or leave this blank.": "सही ईमेल पता लिखें, या इसे खाली छोड़ दें।", "Please tell us where the project is.": "कृपया बताएँ कि प्रोजेक्ट कहाँ है।", "Please choose a project type.": "कृपया प्रोजेक्ट का प्रकार चुनें।", "Please add a few words about the project (at least 10 characters).": "कृपया प्रोजेक्ट के बारे में कुछ शब्द लिखें (कम से कम 10 अक्षर)।", "Check the details, then send them to us on WhatsApp.": "जानकारी जाँच लें, फिर हमें WhatsApp पर भेज दें।", "Direct sending is switched on once our contact details are added to this site. For now, copy your enquiry and send it to us when you have our contact details.": "हमारी संपर्क जानकारी इस साइट पर जुड़ने के बाद सीधा भेजना चालू हो जाएगा। अभी अपनी पूछताछ कॉपी करें और हमारी संपर्क जानकारी मिलने पर हमें भेजें।", "Copied": "कॉपी हो गया", "Selected. Press copy on your device": "चुना गया। अपने डिवाइस पर कॉपी दबाएँ", "Hello WATT YATRA, I would like to enquire about electrical design and consulting.": "नमस्ते WATT YATRA, मैं इलेक्ट्रिकल डिज़ाइन और कंसल्टिंग के बारे में पूछताछ करना चाहता हूँ।", "Close menu": "मेनू बंद करें", "Add heavy appliances to see this.": "इसे देखने के लिए भारी उपकरण जोड़ें।"};
+var METAHI={"home": ["WATT YATRA | इलेक्ट्रिकल डिज़ाइन, सुरक्षा और कंसल्टिंग, सतना", "रिहायशी, व्यावसायिक और औद्योगिक इमारतों के लिए प्रोफ़ेशनल इलेक्ट्रिकल डिज़ाइन, सुरक्षा और कंसल्टिंग। शुरुआत सतना, मध्य प्रदेश से।"], "about": ["हमारे बारे में | WATT YATRA", "WATT YATRA एक इलेक्ट्रिकल इंजीनियरिंग और कंसल्टिंग कंपनी है। सुरक्षित, कुशल और भविष्य के लिए तैयार इलेक्ट्रिकल इन्फ्रास्ट्रक्चर पर हमारा विज़न, मिशन और तरीका।"], "services": ["सेवाएँ | WATT YATRA", "इलेक्ट्रिकल डिज़ाइन और प्लानिंग, सेफ्टी ऑडिट, एक्ज़ीक्यूशन और सुपरविज़न, स्मार्ट होम, औद्योगिक कंसल्टिंग और मेंटेनेंस।"], "blueprint": ["कंप्लीट होम इलेक्ट्रिकल ब्लूप्रिंट | WATT YATRA", "आपके घर के लिए पूरा इलेक्ट्रिकल डिज़ाइन पैकेज: लेआउट, लोड कैलकुलेशन, Single Line Diagram, DB शेड्यूल, केबल शेड्यूल, अर्थिंग प्लान और BOQ।"], "projects": ["प्रोजेक्ट्स | WATT YATRA", "रिहायशी, व्यावसायिक, औद्योगिक और स्मार्ट होम प्रोजेक्ट के नमूना इलेक्ट्रिकल लेआउट। असली प्रोजेक्ट पूरे होने के साथ जोड़े जाएँगे।"], "knowledge": ["नॉलेज सेंटर | WATT YATRA", "इलेक्ट्रिकल लेआउट, MCB बनाम RCCB बनाम RCBO, अर्थिंग, लोड कैलकुलेशन, केबल साइज़िंग, Single Line Diagram और निर्माण की आम गलतियों पर गाइड, और होम लोड कैलकुलेटर।"], "contact": ["संपर्क | WATT YATRA", "सतना, मध्य प्रदेश में इलेक्ट्रिकल डिज़ाइन, सुरक्षा और कंसल्टिंग के लिए WATT YATRA को प्रोजेक्ट पूछताछ भेजें।"]};
+var REV={};Object.keys(HI).forEach(function(k){REV[HI[k]]=k;});
+var origText=new WeakMap();
+function T(s){return (lang==='hi'&&HI.hasOwnProperty(s))?HI[s]:s;}
+function nrm(s){return s.replace(/\s+/g,' ').trim();}
+function xNode(n,toHi){
+  var v=n.nodeValue;if(!v||!v.trim())return;
+  var key=nrm(v);
+  if(toHi){
+    if(HI.hasOwnProperty(key)){origText.set(n,v);n.nodeValue=v.match(/^\s*/)[0]+HI[key]+v.match(/\s*$/)[0];}
+  }else{
+    if(origText.has(n)){n.nodeValue=origText.get(n);origText.delete(n);}
+    else if(REV.hasOwnProperty(key)){n.nodeValue=v.match(/^\s*/)[0]+REV[key]+v.match(/\s*$/)[0];}
+  }
+}
+var XATTR=['placeholder','aria-label','alt','title'];
+function xlate(root,toHi){
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    var p=n.parentNode;if(!p||!p.closest)return NodeFilter.FILTER_REJECT;
+    var t=p.nodeName;if(t==='SCRIPT'||t==='STYLE'||t==='NOSCRIPT')return NodeFilter.FILTER_REJECT;
+    if(p.closest('[data-no-i18n],svg'))return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;}});
+  var nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(function(n){xNode(n,toHi);});
+  $$('[placeholder],[aria-label],[alt],[title]',root).forEach(function(el){
+    if(el.closest('[data-no-i18n]'))return;
+    XATTR.forEach(function(a){
+      var v=el.getAttribute(a);if(!v)return;var key=nrm(v),o='data-o-'+a;
+      if(toHi){if(HI.hasOwnProperty(key)){el.setAttribute(o,v);el.setAttribute(a,HI[key]);}}
+      else if(el.hasAttribute(o)){el.setAttribute(a,el.getAttribute(o));el.removeAttribute(o);}
+      else if(REV.hasOwnProperty(key)){el.setAttribute(a,REV[key]);}
+    });
+  });
+}
+function applyMeta(){
+  var M=(lang==='hi'&&METAHI[curPage])?METAHI:META;
+  document.title=M[curPage][0];
+  var md=$('meta[name="description"]');if(md)md.setAttribute('content',M[curPage][1]);
+}
+function updateLangBtn(){
+  var b=$('#lang');if(!b)return;
+  $$('[data-l]',b).forEach(function(s){if(s.getAttribute('data-l')===lang)s.setAttribute('data-on','');else s.removeAttribute('data-on');});
+  b.setAttribute('aria-label',lang==='hi'?'Switch to English':'Switch to Hindi');
+}
+function setLang(l,save){
+  lang=l;document.documentElement.lang=(l==='hi'?'hi':'en');
+  xlate(document.body,l==='hi');
+  updateLangBtn();applyMeta();setWa();
+  var mb=$('#menu');if(mb)mb.setAttribute('aria-label',T(document.body.classList.contains('nav-open')?'Close menu':'Open menu'));
+  if(save){try{localStorage.setItem('wy-lang',l);}catch(e){}}
+}
+function initLang(){
+  var sv=null;try{sv=localStorage.getItem('wy-lang');}catch(e){}
+  if(sv==='hi')setLang('hi',false);else updateLangBtn();
+}
+$('#lang').addEventListener('click',function(){setLang(lang==='hi'?'en':'hi',true);});
+
+/* ---------- renderers ---------- */
+function cardService(s,i){
+  return '<a class="card service-card" href="#services-'+s.id+'"><div class="card-top">'+ic(s.icon,'ic-lg')+'<span class="code">'+s.code+'</span></div><h3>'+esc(s.title)+'</h3><p>'+esc(s.summary)+'</p><div class="chips">'+s.types.map(function(t){return '<span class="chip">'+t+'</span>';}).join('')+'</div><span class="link-arrow">View details '+ic('arrow')+'</span></a>';
+}
+function faq(list){return list.map(function(f){return '<details><summary><span>'+esc(f[0])+'</span>'+ic('plus')+'</summary><div class="details-body"><p>'+esc(f[1])+'</p></div></details>';}).join('');}
+function ctaBand(h){
+  return '<section class="cta-band band-dark on-dark"><div class="wrap cta-inner"><h2>'+h+'</h2><div class="cta-row"><a class="btn btn-primary" href="#contact">Get a Consultation '+ic('arrow')+'</a><a class="btn btn-ghost" href="#services">Explore Our Services</a></div></div></section>';
+}
+function renderAll(){
+  $('#drops').innerHTML=drops();
+  $('#problems').innerHTML=PROBLEMS.map(function(p){return '<li>'+ic('x')+'<span>'+esc(p)+'</span></li>';}).join('');
+  $('#home-services').innerHTML=SERVICES.map(posterCard).join('');
+  $('#home-bp').innerHTML=BP_QUICK.map(function(p){return '<li>'+ic('check')+'<span>'+esc(p)+'</span></li>';}).join('');
+  $('#home-plan').innerHTML=sheet('residential','E-01','Power layout');
+  $('#bp-plan').innerHTML=sheet('residential','E-01','Power layout');
+  $('#why').innerHTML=WHY.map(function(w){return '<div class="card">'+ic(w[0],'ic-lg')+'<h3>'+esc(w[1])+'</h3><p>'+esc(w[2])+'</p></div>';}).join('');
+  $$('#why .ic-lg').forEach(function(e){e.style.color='var(--accent)';});
+  $('#process').innerHTML=PROCESS.map(function(p,i){return '<div class="flow-step"><span class="code" style="align-self:flex-start">0'+(i+1)+'</span><h3>'+esc(p[0])+'</h3><p>'+esc(p[1])+'</p></div>';}).join('');
+  $('#audiences').innerHTML=AUDIENCES.map(function(a){return '<div class="audience">'+ic(a[0],'ic-lg')+'<div><h3 style="font-size:1rem">'+esc(a[1])+'</h3><p>'+esc(a[2])+'</p></div></div>';}).join('');
+  $('#faq-home').innerHTML=faq(FAQS.general);
+  $('#svc-nav').innerHTML=SERVICES.map(function(s){return '<a href="#services-'+s.id+'">'+s.code+' · '+esc(s.title.replace(' & ',' and ').split(' and ')[0])+'</a>';}).join('');
+  $('#svc-list').innerHTML=SERVICES.map(function(s,i){
+    return '<section class="section svc'+(i%2===0?' alt':'')+'" id="svc-'+s.id+'"><div class="wrap split"><div class="svc-head">'+posterStatic(s)+'<div class="card-top" style="gap:14px;justify-content:flex-start">'+ic(s.icon,'ic-lg')+'<span class="code">'+s.code+'</span></div><h2>'+esc(s.title)+'</h2><div class="chips">'+s.types.map(function(t){return '<span class="chip">'+t+'</span>';}).join('')+'</div><p>'+esc(s.summary)+'</p><a class="link-arrow" href="#contact-'+s.id+'">Enquire about this service '+ic('arrow')+'</a></div><ul class="check-list cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))">'+s.items.map(function(t){return '<li>'+ic('check')+'<span>'+esc(t)+'</span></li>';}).join('')+'</ul></div></section>';
+  }).join('');
+  $('#faq-services').innerHTML=faq(FAQS.services);
+  $('#deliverables').innerHTML=DELIVERABLES.map(function(d,i){return '<div class="card"><span class="code" style="align-self:flex-start">'+(i<9?'0':'')+(i+1)+'</span><h3>'+esc(d[0])+'</h3><p>'+esc(d[1])+'</p></div>';}).join('');
+  $('#bp-steps').innerHTML=BP_STEPS.map(function(s,i){return '<div class="step"><span class="step-n">0'+(i+1)+'</span><div><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></div></div>';}).join('');
+  $('#bp-need').innerHTML=BP_NEED.map(function(t){return '<li>'+ic('check')+'<span>'+esc(t)+'</span></li>';}).join('');
+  $('#bp-poster').innerHTML=posterWide('pos-yellow','The signature service','Draw it before you build it.','Every light, socket, circuit and board settled on paper first, so your builder works from drawings and not from guesswork.',artBlueprint,'<a class="btn btn-primary" href="#contact-blueprint">Enquire about the Blueprint '+ic('arrow')+'</a>');
+  $('#proj-poster').innerHTML=posterWide('pos-sky','Residential, commercial, industrial','Every building starts with a plan.','Our portfolio will fill up with real work as projects are completed. Until then, these sample layouts show the kind of drawings we prepare.',artProjects,'<a class="btn btn-primary" href="#contact">Start your project '+ic('arrow')+'</a>');
+  $('#proj-drawings').innerHTML=DRAWINGS.map(drawCard).join('');
+  renderCalc();
+  $('#calc-teaser').innerHTML=posterWide('pos-mint','Quick tool','Estimate your home\u2019s electrical load.','Pick your appliances and see a quick estimate of connected load, current and the circuits to plan.',artCalc,'<a class="btn btn-primary" href="#knowledge-calculator">Try the load calculator '+ic('arrow')+'</a>');
+  $('#about-drawings').innerHTML=[1,2].map(function(i){return drawCard(DRAWINGS[i],i);}).join('');
+  $('#faq-blueprint').innerHTML=faq(FAQS.blueprint);
+  $('#faq-contact').innerHTML=faq(FAQS.contact);
+  var cats=[['all','All'],['residential','Residential'],['commercial','Commercial'],['industrial','Industrial'],['smart','Smart Home']];
+  $('#filters').innerHTML=cats.map(function(c,i){return '<button type="button" class="filter" data-cat="'+c[0]+'" aria-pressed="'+(i===0)+'">'+c[1]+'</button>';}).join('');
+  $('#proj-grid').innerHTML=PROJECTS.map(function(p,i){
+    return '<article class="proj" data-cat="'+p[0]+'"><figure class="sheet">'+sheet(p[4],'P-0'+(i+1),'Sample')+'</figure><div class="proj-body"><span class="badge">Sample layout placeholder</span><h3>'+esc(p[1]+': '+p[2])+'</h3><p>'+esc(p[3])+'</p></div></article>';
+  }).join('');
+  $('#articles').innerHTML=BLOG.map(function(b){
+    return '<details id="art-'+b.id+'"><summary><span class="art-title"><span class="chip">'+b.tag+'</span><span>'+esc(b.title)+'</span></span>'+ic('plus')+'</summary><div class="details-body"><p>'+esc(b.intro)+'</p><ul>'+b.points.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ul><a class="link-arrow" href="#contact">Discuss your project with us '+ic('arrow')+'</a></div></details>';
+  }).join('');
+  $('#cta-about').innerHTML=ctaBand('Planning a building? Talk to us before the wiring starts.');
+  $('#cta-services').innerHTML=ctaBand('Not sure which service you need? Start with a consultation.');
+  $('#cta-blueprint').innerHTML=ctaBand('Plan your electrical system before construction begins.');
+  $('#cta-projects').innerHTML=ctaBand('Have a project in mind? Let us plan it with you.');
+  $('#cta-knowledge').innerHTML=ctaBand('Have a question these guides do not answer?');
+  $('#interests').innerHTML=[['blueprint','Complete Home Electrical Blueprint']].concat(SERVICES.map(function(s){return [s.id,s.title];})).map(function(x){return '<label><input type="checkbox" name="interest" value="'+esc(x[1])+'" id="i-'+x[0]+'">'+esc(x[1])+'</label>';}).join('');
+  $('#foot-services').innerHTML=SERVICES.map(function(s){return '<li><a href="#services-'+s.id+'">'+esc(s.title)+'</a></li>';}).join('');
+}
+
+/* ---------- router ---------- */
+var PAGES=['home','about','services','blueprint','projects','knowledge','contact'];
+var META={
+ home:['WATT YATRA | Electrical Design, Safety & Consulting in Satna','Professional electrical design, safety and consulting for residential, commercial and industrial buildings, starting in Satna, Madhya Pradesh.'],
+ about:['About | WATT YATRA','WATT YATRA is an electrical engineering and consulting company. Our vision, mission and approach to safe, efficient and future-ready electrical infrastructure.'],
+ services:['Services | WATT YATRA','Electrical design and planning, safety audits, execution and supervision, smart home solutions, industrial consulting and maintenance.'],
+ blueprint:['Complete Home Electrical Blueprint | WATT YATRA','A complete electrical design package for your home: layouts, load calculation, single line diagram, DB schedule, cable schedule, earthing plan and BOQ.'],
+ projects:['Projects | WATT YATRA','Sample electrical layouts across residential, commercial, industrial and smart home projects. Real projects will be added as they are completed.'],
+ knowledge:['Knowledge Centre | WATT YATRA','Guides on electrical layouts, MCB vs RCCB vs RCBO, earthing, load calculation, cable sizing, single line diagrams and common construction mistakes, plus a home load calculator.'],
+ contact:['Contact | WATT YATRA','Send a project enquiry to WATT YATRA for electrical design, safety and consulting in Satna, Madhya Pradesh.']
+};
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function route(first){
+  var h='';try{h=decodeURIComponent(location.hash.slice(1));}catch(e){h=location.hash.slice(1);}
+  var page='home',sub='';
+  if(PAGES.indexOf(h)>-1){page=h;}
+  else if(h){var i=h.indexOf('-'),head=i>0?h.slice(0,i):'';if(PAGES.indexOf(head)>-1){page=head;sub=h.slice(i+1);}}
+  $$('.page').forEach(function(p){p.hidden=p.getAttribute('data-page')!==page;});
+  $$('[data-nav]').forEach(function(a){if(a.getAttribute('data-nav')===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  curPage=page;applyMeta();
+  document.body.classList.remove('nav-open');setMenu(false);
+  var target=null;
+  if(page==='services'&&sub)target=$('#svc-'+sub);
+  if(page==='knowledge'&&sub){target=sub==='calculator'?$('#load-calc'):$('#art-'+sub);if(target&&target.tagName==='DETAILS')target.open=true;}
+  if(page==='contact'&&sub)preselect(sub);
+  if(target){requestAnimationFrame(function(){target.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});});}
+  else{window.scrollTo(0,0);}
+  if(!first){try{$('#main').focus({preventScroll:true});}catch(e){}}
+}
+function setMenu(o){var b=$('#menu');b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',T(o?'Close menu':'Open menu'));b.innerHTML=ic(o?'close':'menu');}
+$('#menu').addEventListener('click',function(){var o=!document.body.classList.contains('nav-open');document.body.classList.toggle('nav-open',o);setMenu(o);});
+$('#skip').addEventListener('click',function(){var m=$('#main');m.focus();m.scrollIntoView();});
+window.addEventListener('hashchange',function(){route(false);});
+
+/* ---------- portfolio filter ---------- */
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('.filter');if(!b)return;
+  var cat=b.getAttribute('data-cat');
+  $$('.filter').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+  $$('#proj-grid .proj').forEach(function(p){p.hidden=!(cat==='all'||p.getAttribute('data-cat')===cat);});
+});
+
+/* ---------- WhatsApp ---------- */
+function waLink(text){return WHATSAPP_NUMBER?'https://wa.me/'+WHATSAPP_NUMBER+(text?'?text='+encodeURIComponent(text):''):null;}
+function setWa(){
+  var base=waLink(T('Hello WATT YATRA, I would like to enquire about electrical design and consulting.'));
+  ['#wa-float','#wa-card'].forEach(function(s){var a=$(s);if(base){a.href=base;a.target='_blank';a.rel='noopener';}else{a.href='#contact';}});
+  if(base){var ph=$('#wa-ph');if(ph){ph.textContent='+'+WHATSAPP_NUMBER.replace(/^(\d{2})(\d{5})(\d{5})$/,'$1 $2 $3');ph.className='';}}
+}
+setWa();
+
+/* ---------- enquiry form ---------- */
+var form=$('#enquiry');
+function preselect(key){
+  var box=$('#i-'+key);if(box)box.checked=true;
+  if(key==='blueprint'&&!$('#f-type').value)$('#f-type').value='New house construction';
+}
+var RULES={
+ name:function(v){return v.trim().length<2?'Please enter your name.':'';},
+ phone:function(v){var d=v.replace(/[\s\-+()]/g,'');if(d.length===12&&d.indexOf('91')===0)d=d.slice(2);else if(d.length===11&&d[0]==='0')d=d.slice(1);return /^[6-9]\d{9}$/.test(d)?'':'Enter a 10-digit Indian mobile number.';},
+ email:function(v){return v.trim()===''||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?'':'Enter a valid email address, or leave this blank.';},
+ location:function(v){return v.trim().length<2?'Please tell us where the project is.':'';},
+ type:function(v){return v?'':'Please choose a project type.';},
+ message:function(v){return v.trim().length<10?'Please add a few words about the project (at least 10 characters).':'';}
+};
+function check(k){
+  var el=$('#f-'+k),msg=RULES[k](el.value);
+  $('#err-'+k).textContent=T(msg);
+  if(msg)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');
+  return !msg;
+}
+Object.keys(RULES).forEach(function(k){
+  var el=$('#f-'+k);
+  el.addEventListener('blur',function(){if(el.value||el.getAttribute('aria-invalid'))check(k);});
+  el.addEventListener('input',function(){if(el.getAttribute('aria-invalid'))check(k);});
+  el.addEventListener('change',function(){if(el.getAttribute('aria-invalid'))check(k);});
+});
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var bad=null;
+  Object.keys(RULES).forEach(function(k){if(!check(k)&&!bad)bad=$('#f-'+k);});
+  if(bad){bad.focus();return;}
+  var interests=$$('input[name=interest]:checked').map(function(x){return x.value;});
+  var text=['New enquiry for WATT YATRA','Name: '+$('#f-name').value.trim(),'Phone: '+$('#f-phone').value.trim(),'Email: '+($('#f-email').value.trim()||'not given'),'Location: '+$('#f-location').value.trim(),'Project type: '+$('#f-type').value,'Services: '+(interests.length?interests.join(', '):'not specified'),'','Message:',$('#f-message').value.trim()].join('\n');
+  $('#summary-text').textContent=text;
+  var wa=waLink(text),btn=$('#wa-send');
+  if(wa){btn.href=wa;btn.hidden=false;$('#summary-note').textContent=T('Check the details, then send them to us on WhatsApp.');}
+  else{btn.hidden=true;$('#summary-note').textContent=T('Direct sending is switched on once our contact details are added to this site. For now, copy your enquiry and send it to us when you have our contact details.');}
+  form.hidden=true;$('#summary').hidden=false;$('#summary').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+});
+$('#edit-btn').addEventListener('click',function(){$('#summary').hidden=true;form.hidden=false;$('#f-name').focus();});
+$('#copy-btn').addEventListener('click',function(){
+  var b=this,t=$('#summary-text').textContent;
+  function done(){b.textContent=T('Copied');setTimeout(function(){b.textContent=T('Copy enquiry');},1800);}
+  function fallback(){var r=document.createRange();r.selectNodeContents($('#summary-text'));var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent=T('Selected. Press copy on your device');setTimeout(function(){b.textContent=T('Copy enquiry');},2600);}
+  try{navigator.clipboard.writeText(t).then(done,fallback);}catch(e){fallback();}
+});
+
+renderAll();
+route(true);
+initLang();
+})();
+</script>
+
+</body>
+</html>
